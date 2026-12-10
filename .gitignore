@@ -1,0 +1,11 @@
+.DS_Store
+
+# Node
+node_modules/
+
+# Playwright (local runs write to the system's temporary folder; CI writes here)
+test-results/
+playwright-report/
+
+# Local maintainer release staging (signed files are published via GitHub Releases only)
+release-assets/

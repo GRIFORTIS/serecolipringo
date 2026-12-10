@@ -1,0 +1,133 @@
+name: Release Verify
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Draft or published release tag to verify (e.g., v0.1.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    name: Verify release
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+
+    steps:
+      - name: Resolve tag
+        id: tag
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "release" ]; then
+            TAG="$RELEASE_TAG"
+          else
+            TAG="$INPUT_TAG"
+          fi
+          if [ -z "$TAG" ]; then
+            echo "Missing tag" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout release tag
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+          fetch-depth: 0
+          path: release-tree
+
+      - name: Checkout verify tooling from main
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          sparse-checkout: .github/scripts
+          path: verify-tools
+
+      - name: Verify version alignment (strict)
+        working-directory: release-tree
+        shell: bash
+        env:
+          TAG_NAME: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          TAG_NORM="v${PKG_VERSION}"
+          if [ "$TAG_NAME" != "$TAG_NORM" ]; then
+            echo "Tag/package.json mismatch: tag=$TAG_NAME package=$TAG_NORM" >&2
+            exit 1
+          fi
+          if ! grep -Fq "<span class=\"ver\">${TAG_NORM}</span>" serecolipringo.html; then
+            echo "serecolipringo.html header missing user-facing version ${TAG_NORM}" >&2
+            exit 1
+          fi
+          if ! grep -Fq "This document defines Serecolipringo ${TAG_NORM}." SPEC.md; then
+            echo "SPEC.md does not define Serecolipringo ${TAG_NORM}" >&2
+            exit 1
+          fi
+          if ! grep -Eq "^## ${PKG_VERSION} - [0-9]{4}-[0-9]{2}-[0-9]{2}$" CHANGELOG.md; then
+            echo "CHANGELOG.md has no dated section for ${PKG_VERSION}" >&2
+            exit 1
+          fi
+          echo "OK: ${TAG_NAME}"
+
+      - name: Import GRIFORTIS public key
+        working-directory: release-tree
+        run: gpg --batch --import GRIFORTIS-PGP-PUBLIC-KEY.asc
+
+      - name: Verify signed git tag (OpenPGP only)
+        working-directory: release-tree
+        shell: bash
+        env:
+          TAG_NAME: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+          # Read the whole tag first: grep -q at the end of a pipe can exit early and, under pipefail, skip this check
+          if grep -q 'BEGIN SSH SIGNATURE' <<<"$(git cat-file tag "$TAG_NAME")"; then
+            echo "Tag is SSH-signed. Releases require an OpenPGP tag from GRIFORTIS <security@grifortis.com>." >&2
+            exit 1
+          fi
+          git -c gpg.ssh.allowedSignersFile=/dev/null tag -v "$TAG_NAME"
+
+      - name: Verify release assets, signatures, and CI gates
+        shell: bash
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RELEASE_ROOT: ${{ github.workspace }}/release-tree
+        run: bash verify-tools/.github/scripts/verify-published-release.sh
+
+      - name: Setup Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '24.x'
+          cache: npm
+          cache-dependency-path: release-tree/package-lock.json
+
+      - name: Install dependencies
+        working-directory: release-tree
+        run: npm ci
+
+      - name: Install Playwright browsers
+        working-directory: release-tree
+        run: npx playwright install --with-deps chromium
+
+      - name: Re-run conformance tests on release tag
+        working-directory: release-tree
+        run: npm test

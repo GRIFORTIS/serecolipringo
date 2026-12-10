@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Workshop instructions
-    url: https://github.com/GRIFORTIS/serecolipringo/blob/main/WORKSHOP.md
-    about: Read the workflow, safety rule, and critique format before submitting a question.
+  - name: Security vulnerability report (private)
+    url: https://github.com/GRIFORTIS/.github/blob/main/SECURITY.md
+    about: Please report vulnerabilities privately (do not open a public issue).
+  - name: Email security@grifortis.com
+    url: mailto:security@grifortis.com
+    about: Private security reports and sensitive disclosures.
+  - name: TABConf 8 workshop record
+    url: https://github.com/GRIFORTIS/serecolipringo/blob/main/docs/workshop.md
+    about: How the questionnaire was first drafted in public. The workshop is over; use the forms above for new proposals.

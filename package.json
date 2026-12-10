@@ -1,0 +1,22 @@
+{
+  "name": "serecolipringo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tests and lint for serecolipringo.html, the Serecolipringo setup board. The page itself has no dependencies and no build step.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "npm run test:engine && npm run test:browser",
+    "test:engine": "node --test \"tests/**/*.test.mjs\"",
+    "test:browser": "playwright test",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0"
+  }
+}

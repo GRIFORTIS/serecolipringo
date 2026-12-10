@@ -1,0 +1,389 @@
+{
+  "format": "serecolipringo-test-vectors",
+  "spec": "SPEC.md, Serecolipringo v0.1.0",
+  "about": [
+    "The eight fictional test setups of SPEC.md (Test setups). Every label, place and person is invented, and no setup holds a secret.",
+    "inv is the full inventory, exactly as serecolipringo.html embeds and evaluates it.",
+    "bands, alt, also and floorMet are what the spec expects of the pile tested; facts lists the computed facts it expects, in the page's short codes. tests/test-setups.test.mjs checks each one against the engine.",
+    "results holds every pile's values per domain: score is exact; shown is rounded to the half point; fbar is the weighted mean of the factors; shift is the side effects; cap is the lowest breaker; factors lists [id, value, weight].",
+    "A rule change must keep these values, or change them on purpose and say why (SPEC.md, principle 11)."
+  ],
+  "domains": {"S":"Security","R":"Resilience","C":"Coercion","L":"Liquidity","P":"Privacy","I":"Inheritance","G":"Governance"},
+  "setups": [
+    {
+      "id": "T1",
+      "name": "One page at home",
+      "pile": "p1",
+      "brief": "One key on a signer at home; one paper copy in a drawer at home; never checked; nobody else knows.",
+      "inv": {
+        "piles": [
+          {"id":"p1","label":"Savings","a":{"QC2":"none","QL1":"1y","QR1":"never","QP1":"all","QP2":"some","QP3":"public","QP4":"no","QI1":"none","QI2":"none","QI3":"never","QI4":"no","QG1":"no","QG3":"no","N1":"life","M1":["none"],"P1":"savings","P2":"gt50","P3":"single","P4":["k1"]}}
+        ],
+        "keys": [
+          {"id":"k1","label":"Key A","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l1"},"K4":"no","K5":"copies","copies":1,"SG1":"checked","SG2":"approve","SG3":"yes","SG4":"cable","SG5":"monthly","SG6":["owner"]}}
+        ],
+        "pieces": [{"id":"b1","a":{"B1":"full","ref":"k1","B2":"owner","B3":"l1","B4":"paper","B5":"never","B6":"never"}}],
+        "holders": [],
+        "places": [{"id":"l1","label":"Place A","a":{"L1":"home","L2":"minutes","L3":["none"],"area":"Area 1","L4":"Country A","L5":["household"]}}],
+        "once": {"QC1":"closest","QG2":"none","QG4":"never","QG5":"none","N2":"nontech","N3":"rarely","N4":"no","N5":"no","N7":"decades"}
+      },
+      "bands": {"S":"Low","R":"Low","C":"Low","L":"High","P":"Mid","I":"Low","G":"Low"},
+      "facts": {"C1":1,"C2":"alone-0","C3":1,"C13":"none"},
+      "results": {
+        "p1": {
+          "S": {"score":2,"shown":2,"fbar":2.4,"shift":0,"cap":2,"floor":4,"met":false,"band":"Low","factors":[["C1",1,2],["KEY",4,1],["C5",5,1],["C14",1,1]]},
+          "R": {"score":1.3333333333333333,"shown":1.5,"fbar":1.3333333333333333,"shift":0,"cap":2,"floor":4,"met":false,"band":"Low","factors":[["C3",1,2],["B4",2,1],["B5",0,1],["C11",4,1],["QR1",0,1]]},
+          "C": {"score":0,"shown":0,"fbar":0,"shift":0,"cap":2,"floor":3,"met":false,"band":"Low","factors":[["C2",0,2]]},
+          "L": {"score":4.75,"shown":5,"fbar":4.75,"shift":0,"cap":5,"floor":1,"met":true,"band":"High","factors":[["C9t",5,1],["C9n",5,1],["C9f",5,1],["QL1",4,1]]},
+          "P": {"score":2.4,"shown":2.5,"fbar":2.4,"shift":0,"cap":5,"floor":3,"met":false,"band":"Mid","factors":[["C8",2,1],["QC1",5,1],["QP1",1,1],["QP2",3,1],["QP4",1,1]]},
+          "I": {"score":0,"shown":0,"fbar":1.25,"shift":0,"cap":0,"floor":4,"met":false,"band":"Low","factors":[["C13",0,2],["C9s",5,1],["C9w",5,1],["QI1",0,1],["QI2",0,1],["QI3",0,1],["QI4",0,1]]},
+          "G": {"score":0.5,"shown":0.5,"fbar":0.5,"shift":0,"cap":5,"floor":4,"met":false,"band":"Low","factors":[["QG1",1,1],["QG2",0,1],["QG3",0,1],["QG4",0,1],["QG5",0,1],["C12",2,1]]}
+        }
+      }
+    },
+    {
+      "id": "T2",
+      "name": "Passphrase in memory",
+      "pile": "p1",
+      "brief": "T1 plus a passphrase that exists only in the owner's memory.",
+      "inv": {
+        "piles": [
+          {"id":"p1","label":"Savings","a":{"QC2":"none","QL1":"1y","QR1":"never","QP1":"all","QP2":"some","QP3":"public","QP4":"no","QI1":"none","QI2":"none","QI3":"never","QI4":"no","QG1":"no","QG3":"no","N1":"life","M1":["none"],"P1":"savings","P2":"gt50","P3":"single","P4":["k1"]}}
+        ],
+        "keys": [
+          {"id":"k1","label":"Key A","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l1"},"K4":"yes","K5":"copies","copies":1,"SG1":"checked","SG2":"approve","SG3":"yes","SG4":"cable","SG5":"monthly","PP1":"memory","PP2":"no","PP3":"no","SG6":["owner"]}}
+        ],
+        "pieces": [{"id":"b1","a":{"B1":"full","ref":"k1","B2":"owner","B3":"l1","B4":"paper","B5":"never","B6":"never"}}],
+        "holders": [],
+        "places": [{"id":"l1","label":"Place A","a":{"L1":"home","L2":"minutes","L3":["none"],"area":"Area 1","L4":"Country A","L5":["household"]}}],
+        "once": {"QC1":"closest","QG2":"none","QG4":"never","QG5":"none","N2":"nontech","N3":"rarely","N4":"no","N5":"no","N7":"decades"}
+      },
+      "bands": {"S":"High","R":"Low","C":"Low","L":"High","P":"Mid","I":"Low","G":"Low"},
+      "facts": {"C1":"none","C2":"alone-0","C3":1,"C3mem":true,"C13":"none"},
+      "results": {
+        "p1": {
+          "S": {"score":4,"shown":4,"fbar":4,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C1",5,2],["KEY",4,1],["C5",5,1],["C14",1,1]]},
+          "R": {"score":1,"shown":1,"fbar":1,"shift":0,"cap":1,"floor":4,"met":false,"band":"Low","factors":[["C3",1,2],["B4",2,1],["B5",0,1],["C11",4,1],["PP1",0,1],["PP3",0,1],["QR1",0,1]]},
+          "C": {"score":0,"shown":0,"fbar":0,"shift":0,"cap":2,"floor":3,"met":false,"band":"Low","factors":[["C2",0,2]]},
+          "L": {"score":4.75,"shown":5,"fbar":4.75,"shift":0,"cap":5,"floor":1,"met":true,"band":"High","factors":[["C9t",5,1],["C9n",5,1],["C9f",5,1],["QL1",4,1]]},
+          "P": {"score":2.4,"shown":2.5,"fbar":2.4,"shift":0,"cap":5,"floor":3,"met":false,"band":"Mid","factors":[["C8",2,1],["QC1",5,1],["QP1",1,1],["QP2",3,1],["QP4",1,1]]},
+          "I": {"score":0,"shown":0,"fbar":0.1111111111111111,"shift":0,"cap":0,"floor":4,"met":false,"band":"Low","factors":[["C13",0,2],["C9s",0,1],["C9w",1,1],["QI1",0,1],["QI2",0,1],["QI3",0,1],["QI4",0,1],["PP2",0,1]]},
+          "G": {"score":1,"shown":1,"fbar":1,"shift":0,"cap":5,"floor":4,"met":false,"band":"Low","factors":[["QG1",1,1],["QG2",0,1],["QG3",0,1],["QG4",0,1],["QG5",0,1],["C12",5,1]]}
+        }
+      }
+    },
+    {
+      "id": "T3",
+      "name": "Classic 2-of-3",
+      "pile": "p1",
+      "brief": "Signers from two vendors, two at home and one at the office; one metal copy per key, each away from its signer; wallet descriptor only in the coordinator app at home; a parent knows.",
+      "inv": {
+        "piles": [
+          {"id":"p1","label":"Savings","a":{"QC2":"none","QL1":"1y","QR1":"never","QP1":"mixedapart","QP2":"never","QP3":"public","QP4":"no","QI1":"notwhere","QI2":"notes","QI3":"never","QI4":"no","QG1":"no","QG3":"no","N1":"life","M1":["owner"],"P1":"savings","P2":"gt50","P3":"multi","k":2,"P4":["k1","k2","k3"],"MS1":"standard","MS2":"two","MS3":"visible","MS4":"owner"}}
+        ],
+        "keys": [
+          {"id":"k1","label":"Key A","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l1"},"K4":"no","K5":"copies","copies":1,"SG1":"checked","SG2":"approve","SG3":"yes","SG4":"cable","SG5":"monthly","SG6":["owner"],"SG7":["none"]}},
+          {"id":"k2","label":"Key B","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l1"},"K4":"no","K5":"copies","copies":1,"SG1":"checked","SG2":"no","SG3":"yes","SG4":"air","SG5":"monthly","SG6":["owner"],"SG7":["none"]}},
+          {"id":"k3","label":"Key C","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l2"},"K4":"no","K5":"copies","copies":1,"SG1":"checked","SG2":"approve","SG3":"yes","SG4":"cable","SG5":"yearly","SG6":["owner"],"SG7":["none"]}}
+        ],
+        "pieces": [
+          {"id":"b1","a":{"B1":"full","ref":"k1","B2":"owner","B3":"l2","B4":"metal","B5":"seen","B6":"2y"}},
+          {"id":"b2","a":{"B1":"full","ref":"k2","B2":"h1","B3":"l3","B4":"metal","B5":"seen","B6":"2y"}},
+          {"id":"b3","a":{"B1":"full","ref":"k3","B2":"owner","B3":"l1","B4":"metal","B5":"seen","B6":"2y"}},
+          {"id":"b4","a":{"B1":"def","ref":"p1","B2":"owner","B3":"l1","B4":"device","B7":["owner","h1"],"B5":"never","B6":"never"}}
+        ],
+        "holders": [{"id":"h1","label":"Holder 1","a":{"H1":"family","org":"","jur":"Country A","H3":"none","H4":"yes","H5":"informal","H6":"nothing"}}],
+        "places": [
+          {"id":"l1","label":"Place A","a":{"L1":"home","L2":"minutes","L3":["none"],"area":"Area 1","L4":"Country A","L5":["household"]}},
+          {"id":"l2","label":"Place B","a":{"L1":"office","L2":"hours","L3":["none"],"area":"Area 2","L4":"Country A","L5":["staff"]}},
+          {"id":"l3","label":"Place C","a":{"L1":"home","L2":"hours","L3":["none"],"area":"Area 1","L4":"Country A","L5":["household","h1"]}}
+        ],
+        "once": {"QC1":"closest","QG2":"unaware","QG4":"gt2y","QG5":"nomention","N2":"nontech","N3":"rarely","N4":"no","N5":"no","N7":"decades"}
+      },
+      "bands": {"S":"High","R":"Mid","C":"Low","L":"High","P":"Mid","I":"Mid","G":"Low"},
+      "facts": {"C1":2,"C2":"alone-0","C3":2,"C13":"holders"},
+      "results": {
+        "p1": {
+          "S": {"score":3.8333333333333335,"shown":4,"fbar":3.8333333333333335,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C1",3,2],["KEY",4,1],["C5",5,1],["C14",3,1],["MS2",5,1]]},
+          "R": {"score":2.6666666666666665,"shown":2.5,"fbar":2.6666666666666665,"shift":0,"cap":5,"floor":4,"met":false,"band":"Mid","factors":[["C3",3,2],["B4",5,1],["B5",1,1],["C11",4,1],["QR1",0,1]]},
+          "C": {"score":0,"shown":0,"fbar":0,"shift":0,"cap":2,"floor":3,"met":false,"band":"Low","factors":[["C2",0,2]]},
+          "L": {"score":4.25,"shown":4.5,"fbar":4.25,"shift":0,"cap":5,"floor":1,"met":true,"band":"High","factors":[["C9t",5,1],["C9n",3,1],["C9f",5,1],["QL1",4,1]]},
+          "P": {"score":3.1666666666666665,"shown":3,"fbar":3.1666666666666665,"shift":0,"cap":5,"floor":3,"met":true,"band":"Mid","factors":[["C8",2,1],["QC1",5,1],["QP1",3,1],["QP2",5,1],["QP4",1,1],["MS3",3,1]]},
+          "I": {"score":3.125,"shown":3,"fbar":3.125,"shift":0,"cap":5,"floor":4,"met":false,"band":"Mid","factors":[["C13",5,2],["C9s",5,1],["C9w",5,1],["QI1",3,1],["QI2",2,1],["QI3",0,1],["QI4",0,1]]},
+          "G": {"score":1.4285714285714286,"shown":1.5,"fbar":1.4285714285714286,"shift":0,"cap":5,"floor":4,"met":false,"band":"Low","factors":[["QG1",1,1],["QG2",3,1],["QG3",0,1],["QG4",2,1],["QG5",2,1],["C12",2,1],["H6",0,1]]}
+        }
+      }
+    },
+    {
+      "id": "T4",
+      "name": "Collaborative custody",
+      "pile": "p1",
+      "brief": "Two of three keys; the owner's keys at home and in a bank box hours away; a provider holds the third key, verifies identity, waits and has a duress procedure; power of attorney covers digital assets.",
+      "inv": {
+        "piles": [
+          {"id":"p1","label":"Savings","a":{"QC2":"written","QL1":"1y","QR1":"2y","QP1":"all","QP2":"never","QP3":"public","QP4":"yes","QI1":"where","QI2":"pro","QI3":"never","QI4":"legal","QG1":"verbal","QG3":"complete","N1":"life","M1":["alert"],"P1":"savings","P2":"gt50","P3":"multi","k":2,"P4":["k1","k2","k3"],"MS1":"standard","MS2":"two","MS3":"visible","MS4":"provider"}}
+        ],
+        "keys": [
+          {"id":"k1","label":"Key A","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l1"},"K4":"no","K5":"copies","copies":1,"SG1":"checked","SG2":"approve","SG3":"yes","SG4":"cable","SG5":"monthly","SG6":["owner"],"SG7":["none"]}},
+          {"id":"k2","label":"Key B","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l2"},"K4":"no","K5":"copies","copies":1,"SG1":"checked","SG2":"approve","SG3":"yes","SG4":"cable","SG5":"yearly","SG6":["owner"],"SG7":["none"]}},
+          {"id":"k3","label":"Key C","a":{"K3":"provider","prov":"h1"}}
+        ],
+        "pieces": [
+          {"id":"b1","a":{"B1":"full","ref":"k1","B2":"owner","B3":"l1","B4":"metal","B5":"seen","B6":"2y"}},
+          {"id":"b2","a":{"B1":"full","ref":"k2","B2":"owner","B3":"l2","B4":"metal","B5":"seen","B6":"2y"}},
+          {"id":"b3","a":{"B1":"def","ref":"p1","B2":"owner","B3":"l1","B4":"paper","B5":"seen","B6":"2y"}},
+          {"id":"b4","a":{"B1":"def","ref":"p1","B2":"h1","B3":"holder","B4":"device","B7":["h1"],"B5":"seen","B6":"1y"}}
+        ],
+        "holders": [
+          {"id":"h1","label":"Provider 1","a":{"H1":"company","org":"Provider 1","jur":"Country A","H3":"none","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 4","PH1":"yes","PH2":"idwait","PH3":48,"PH4":"written","PH5":"due"}}
+        ],
+        "places": [
+          {"id":"l1","label":"Place A","a":{"L1":"home","L2":"minutes","L3":["none"],"area":"Area 1","L4":"Country A","L5":["household"]}},
+          {"id":"l2","label":"Place B","a":{"L1":"box","L2":"hours","L3":["none"],"area":"Area 2","L4":"Country A","L5":["staff"]}}
+        ],
+        "once": {"QC1":"closest","QG2":"aware","QG4":"1y","QG5":"points","N2":"nontech","N3":"rarely","N4":"no","N5":"no","N7":"decades"}
+      },
+      "bands": {"S":"High","R":"Mid","C":"Low","L":"High","P":"Mid","I":"High","G":"High"},
+      "facts": {"C1":2,"C2":"alone-1","C3":2,"C8":1,"C13":"holders"},
+      "results": {
+        "p1": {
+          "S": {"score":3.8333333333333335,"shown":4,"fbar":3.8333333333333335,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C1",3,2],["KEY",4,1],["C5",5,1],["C14",3,1],["MS2",5,1]]},
+          "R": {"score":3.1666666666666665,"shown":3,"fbar":3.1666666666666665,"shift":0,"cap":5,"floor":4,"met":false,"band":"Mid","factors":[["C3",3,2],["B4",4,1],["B5",1,1],["C11",4,1],["QR1",4,1]]},
+          "C": {"score":2,"shown":2,"fbar":2,"shift":0,"cap":5,"floor":3,"met":false,"band":"Low","factors":[["C2",2,2]]},
+          "L": {"score":3.25,"shown":3.5,"fbar":3.25,"shift":0,"cap":5,"floor":1,"met":true,"band":"High","factors":[["C9t",1,1],["C9n",3,1],["C9f",5,1],["QL1",4,1]]},
+          "P": {"score":2.3333333333333335,"shown":2.5,"fbar":3.3333333333333335,"shift":-1,"cap":5,"floor":3,"met":false,"band":"Mid","factors":[["C8",1,1],["QC1",5,1],["QP1",1,1],["QP2",5,1],["QP4",5,1],["MS3",3,1]]},
+          "I": {"score":5,"shown":5,"fbar":4.375,"shift":1,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C13",5,2],["C9s",5,1],["C9w",5,1],["QI1",5,1],["QI2",5,1],["QI3",0,1],["QI4",5,1]]},
+          "G": {"score":5,"shown":5,"fbar":4.375,"shift":1,"cap":5,"floor":4,"met":true,"band":"High","factors":[["QG1",3,1],["QG2",5,1],["QG3",5,1],["QG4",5,1],["QG5",5,1],["C12",2,1],["PH1",5,1],["H6",5,1]]}
+        }
+      }
+    },
+    {
+      "id": "T5",
+      "name": "Shares among family and a lawyer",
+      "pile": "p1",
+      "brief": "One key on a signer at home; words split 3-of-5 with DuraShare and destroyed: three relatives in separate homes, a lawyer, a friend abroad; Split-Key Manifests: A with the owner, B with the lawyer; yearly authenticated audits; plain guide with the lawyer.",
+      "inv": {
+        "piles": [
+          {"id":"p1","label":"Savings","a":{"QC2":"none","QL1":"3m","QR1":"1y","QP1":"mixedapart","QP2":"never","QP3":"own","QP4":"yes","QI1":"where","QI2":"guide","QI3":"2y","QI4":"legal","QG1":"verbal","QG3":"complete","N1":"life","M1":["owner"],"P1":"savings","P2":"gt50","P3":"single","P4":["k1"]}}
+        ],
+        "keys": [
+          {"id":"k1","label":"Key A","a":{"K1":"physdoc","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l1"},"K4":"no","K5":"shares","SG1":"checked","SG2":"no","SG3":"yes","SG4":"air","SG5":"monthly","SG6":["owner"]}}
+        ],
+        "splits": [
+          {"id":"spk1","label":"Key A ceremony","a":{"key":"k1","k":3,"n":5,"TH1":"durashare","TH2":"hand","TH3":"split","TH4":"airgap","TH5":"owner","TH6":"move","TH7":"dual"}}
+        ],
+        "pieces": [
+          {"id":"s1","a":{"B1":"share","ref":"k1","B2":"h1","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk1"}},
+          {"id":"s2","a":{"B1":"share","ref":"k1","B2":"h2","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk1"}},
+          {"id":"s3","a":{"B1":"share","ref":"k1","B2":"h3","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk1"}},
+          {"id":"s4","a":{"B1":"share","ref":"k1","B2":"h4","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk1"}},
+          {"id":"s5","a":{"B1":"share","ref":"k1","B2":"h5","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk1"}},
+          {"id":"r1","a":{"B1":"record","ref":"k1","B2":"owner","B3":"l1","B4":"paper","B5":"auth","B6":"1y","B8":"A","split":"spk1"}},
+          {"id":"r2","a":{"B1":"record","ref":"k1","B2":"h4","B3":"holder","B4":"paper","B5":"auth","B6":"1y","B8":"B","split":"spk1"}},
+          {"id":"g1","a":{"B1":"succ","ref":"p1","B2":"h4","B3":"holder","B4":"paper","B5":"seen","B6":"1y"}}
+        ],
+        "holders": [
+          {"id":"h1","label":"Holder 1","a":{"H1":"family","org":"","jur":"Country A","H3":"some","H4":"yes","H5":"informal","H6":"named","H7":["none"],"parea":"Area 1"}},
+          {"id":"h2","label":"Holder 2","a":{"H1":"family","org":"","jur":"Country A","H3":"some","H4":"yes","H5":"informal","H6":"named","H7":["none"],"parea":"Area 1"}},
+          {"id":"h3","label":"Holder 3","a":{"H1":"family","org":"","jur":"Country A","H3":"some","H4":"yes","H5":"informal","H6":"named","H7":["none"],"parea":"Area 1"}},
+          {"id":"h4","label":"Lawyer 1","a":{"H1":"pro","org":"Firm 1","jur":"Country A","H3":"all","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 1","PH1":"yes","PH2":"full","PH3":72,"PH4":"written","PH5":"due"}},
+          {"id":"h5","label":"Holder 5","a":{"H1":"friend","org":"","jur":"Country B","H3":"none","H4":"no","H5":"informal","H6":"named","H7":["none"],"parea":"Area 3"}}
+        ],
+        "places": [{"id":"l1","label":"Place A","a":{"L1":"home","L2":"minutes","L3":["none"],"area":"Area 1","L4":"Country A","L5":["household"]}}],
+        "once": {"QC1":"closest","QG2":"aware","QG4":"1y","QG5":"points","N2":"nontech","N3":"rarely","N4":"no","N5":"no","N7":"decades"}
+      },
+      "bands": {"S":"High","R":"High","C":"Low","L":"High","P":"High","I":"High","G":"High"},
+      "facts": {"C1":3,"C2":"alone-0","C3":4,"C11":5,"C12":1,"C13":"holders"},
+      "results": {
+        "p1": {
+          "S": {"score":4.2,"shown":4,"fbar":4.2,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C1",4,2],["KEY",5,1],["C5",5,1],["C14",3,1]]},
+          "R": {"score":5,"shown":5,"fbar":5,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C3",5,2],["B4",5,1],["B5",5,1],["C11",5,1],["TH3",5,1],["QR1",5,1]]},
+          "C": {"score":0,"shown":0,"fbar":0,"shift":0,"cap":2,"floor":3,"met":false,"band":"Low","factors":[["C2",0,2]]},
+          "L": {"score":5,"shown":5,"fbar":5,"shift":0,"cap":5,"floor":1,"met":true,"band":"High","factors":[["C9t",5,1],["C9n",5,1],["C9f",5,1],["QL1",5,1]]},
+          "P": {"score":3.5999999999999996,"shown":3.5,"fbar":4.6,"shift":-1,"cap":5,"floor":3,"met":true,"band":"High","factors":[["C8",5,1],["QC1",5,1],["QP1",3,1],["QP2",5,1],["QP4",5,1]]},
+          "I": {"score":5,"shown":5,"fbar":5,"shift":1,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C13",5,2],["C9s",5,1],["C9w",5,1],["QI1",5,1],["QI2",5,1],["QI3",5,1],["QI4",5,1]]},
+          "G": {"score":5,"shown":5,"fbar":4.266666666666667,"shift":1,"cap":5,"floor":4,"met":true,"band":"High","factors":[["QG1",3,1],["QG2",5,1],["QG3",5,1],["QG4",5,1],["QG5",5,1],["C12",2,1],["TH6",5,1],["PH1",5,1],["H6",3.4,1]]}
+        }
+      }
+    },
+    {
+      "id": "T6",
+      "name": "Estate 2-of-2",
+      "pile": "p1",
+      "brief": "Key A on a signer used weekly for a reserve that is also the surrender pile; A split 2-of-4, two shares with the owner, two with sharekeepers in another city. Key B comes from dice with a documented method and lives nowhere: split 3-of-6 by hand among professional sharekeepers in three countries, who wait 72 hours and verify owner and family; B's holders rebuild and sign; B also guards a canary watched by a lawyer; each ceremony has Split-Key Manifests: A with the owner at home, B with the lawyer and a copy of B in the owner's bank box; own node.",
+      "inv": {
+        "piles": [
+          {"id":"p1","label":"Vault","a":{"QC2":"written","QL1":"gt1y","QR1":"1y","QP1":"mixedapart","QP2":"never","QP3":"own","QP4":"yes","QI1":"where","QI2":"pro","QI3":"2y","QI4":"legal","QG1":"written","QG3":"complete","N1":"life","M1":["owner"],"P1":"savings","P2":"gt50","P3":"multi","k":2,"P4":["k1","k2"],"MS1":"standard","MS2":"two","MS3":"visible","MS4":"owner"}},
+          {"id":"p2","label":"Reserve","a":{"QC2":"none","QL1":"3m","QR1":"1y","QP1":"mixedapart","QP2":"never","QP3":"own","QP4":"yes","QI1":"where","QI2":"pro","QI3":"2y","QI4":"legal","QG1":"verbal","QG3":"complete","N1":"setback","M1":["owner"],"P1":"surrender","P2":"1to10","P3":"single","P4":["k1"],"SC1":"maybe"}},
+          {"id":"p3","label":"Canary","a":{"QC2":"none","QL1":"never","QR1":"1y","QP1":"mixedapart","QP2":"never","QP3":"own","QP4":"no","QI1":"where","QI2":"pro","QI3":"2y","QI4":"legal","QG1":"written","QG3":"complete","N1":"annoy","M1":["h11"],"P1":"canary","P2":"lt1","P3":"single","P4":["k2"],"SC2":"delegate","SC3":"rotate"}}
+        ],
+        "keys": [
+          {"id":"k1","label":"Key A","a":{"K1":"physdoc","K2":["airgap"],"K3":"signer","dev":{"by":"owner","at":"l1"},"K4":"no","K5":"shares","SG1":"checked","SG2":"yes","SG3":"yes","SG4":"bt","SG5":"weekly","SG6":["owner"],"SG7":["none"]}},
+          {"id":"k2","label":"Key B","a":{"K1":"physdoc","K2":["only"],"K3":"nowhere","K4":"no","K5":"shares"}}
+        ],
+        "splits": [
+          {"id":"spk1","label":"Key A ceremony","a":{"key":"k1","k":2,"n":4,"TH1":"durashare","TH2":"hand","TH3":"split","TH4":"airgap","TH5":"owner","TH6":"move","TH7":"dual"}},
+          {"id":"spk2","label":"Key B ceremony","a":{"key":"k2","k":3,"n":6,"TH1":"durashare","TH2":"hand","TH3":"split","TH4":"only","TH5":"holders","TH6":"move","TH7":"dual"}}
+        ],
+        "pieces": [
+          {"id":"a1","a":{"B1":"share","ref":"k1","B2":"owner","B3":"l2","B4":"metal","B5":"auth","B6":"1y","split":"spk1"}},
+          {"id":"a2","a":{"B1":"share","ref":"k1","B2":"owner","B3":"l3","B4":"metal","B5":"auth","B6":"1y","split":"spk1"}},
+          {"id":"a3","a":{"B1":"share","ref":"k1","B2":"h1","B3":"l4","B4":"metal","B5":"auth","B6":"1y","split":"spk1"}},
+          {"id":"a4","a":{"B1":"share","ref":"k1","B2":"h2","B3":"l5","B4":"metal","B5":"auth","B6":"1y","split":"spk1"}},
+          {"id":"bs1","a":{"B1":"share","ref":"k2","B2":"h3","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk2"}},
+          {"id":"bs2","a":{"B1":"share","ref":"k2","B2":"h4","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk2"}},
+          {"id":"bs3","a":{"B1":"share","ref":"k2","B2":"h5","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk2"}},
+          {"id":"bs4","a":{"B1":"share","ref":"k2","B2":"h6","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk2"}},
+          {"id":"bs5","a":{"B1":"share","ref":"k2","B2":"h7","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk2"}},
+          {"id":"bs6","a":{"B1":"share","ref":"k2","B2":"h8","B3":"holder","B4":"metal","B5":"auth","B6":"1y","split":"spk2"}},
+          {"id":"r1","a":{"B1":"record","ref":"k1","B2":"owner","B3":"l1","B4":"paper","B5":"auth","B6":"1y","B8":"A","split":"spk1"}},
+          {"id":"r2","a":{"B1":"record","ref":"k1","B2":"h11","B3":"holder","B4":"paper","B5":"auth","B6":"1y","B8":"B","split":"spk1"}},
+          {"id":"r5","a":{"B1":"record","ref":"k1","B2":"owner","B3":"l2","B4":"paper","B5":"auth","B6":"1y","B8":"B","split":"spk1"}},
+          {"id":"r3","a":{"B1":"record","ref":"k2","B2":"owner","B3":"l1","B4":"paper","B5":"auth","B6":"1y","B8":"A","split":"spk2"}},
+          {"id":"r4","a":{"B1":"record","ref":"k2","B2":"h11","B3":"holder","B4":"paper","B5":"auth","B6":"1y","B8":"B","split":"spk2"}},
+          {"id":"r6","a":{"B1":"record","ref":"k2","B2":"owner","B3":"l2","B4":"paper","B5":"auth","B6":"1y","B8":"B","split":"spk2"}},
+          {"id":"d1","a":{"B1":"def","ref":"p1","B2":"owner","B3":"l1","B4":"protected","B5":"rebuild","B6":"1y"}},
+          {"id":"d2","a":{"B1":"def","ref":"p1","B2":"h11","B3":"holder","B4":"protected","B5":"rebuild","B6":"1y"}},
+          {"id":"g1","a":{"B1":"succ","ref":"p1","B2":"h11","B3":"holder","B4":"paper","B5":"seen","B6":"1y"}}
+        ],
+        "holders": [
+          {"id":"h1","label":"Sharekeeper 1","a":{"H1":"pro","org":"Firm 2","jur":"Country A","H3":"none","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 1","PH1":"yes","PH2":"full","PH3":4,"PH4":"written","PH5":"due"}},
+          {"id":"h2","label":"Sharekeeper 2","a":{"H1":"pro","org":"Firm 3","jur":"Country A","H3":"none","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 1","PH1":"yes","PH2":"full","PH3":4,"PH4":"written","PH5":"due"}},
+          {"id":"h3","label":"Sharekeeper 3","a":{"H1":"pro","org":"Firm 4","jur":"Country A","H3":"none","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 3","PH1":"yes","PH2":"full","PH3":72,"PH4":"written","PH5":"due"}},
+          {"id":"h4","label":"Sharekeeper 4","a":{"H1":"pro","org":"Firm 5","jur":"Country A","H3":"none","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 3","PH1":"yes","PH2":"full","PH3":72,"PH4":"written","PH5":"due"}},
+          {"id":"h5","label":"Sharekeeper 5","a":{"H1":"pro","org":"Firm 6","jur":"Country B","H3":"none","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 4","PH1":"yes","PH2":"full","PH3":72,"PH4":"written","PH5":"due"}},
+          {"id":"h6","label":"Sharekeeper 6","a":{"H1":"pro","org":"Firm 7","jur":"Country B","H3":"none","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 4","PH1":"yes","PH2":"full","PH3":72,"PH4":"written","PH5":"due"}},
+          {"id":"h7","label":"Sharekeeper 7","a":{"H1":"pro","org":"Firm 8","jur":"Country C","H3":"none","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 5","PH1":"yes","PH2":"full","PH3":72,"PH4":"written","PH5":"due"}},
+          {"id":"h8","label":"Sharekeeper 8","a":{"H1":"pro","org":"Firm 9","jur":"Country C","H3":"none","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 5","PH1":"yes","PH2":"full","PH3":72,"PH4":"written","PH5":"due"}},
+          {"id":"h11","label":"Lawyer 1","a":{"H1":"pro","org":"Firm 1","jur":"Country A","H3":"all","H4":"no","H5":"written","H6":"proc","H7":["none"],"parea":"Area 1","PH1":"yes","PH2":"full","PH3":72,"PH4":"written","PH5":"due"}}
+        ],
+        "places": [
+          {"id":"l1","label":"Place A","a":{"L1":"home","L2":"minutes","L3":["none"],"area":"Area 1","L4":"Country A","L5":["household"]}},
+          {"id":"l2","label":"Place B","a":{"L1":"box","L2":"hours","L3":["none"],"area":"Area 2","L4":"Country A","L5":["staff"]}},
+          {"id":"l3","label":"Place C","a":{"L1":"property","L2":"hours","L3":["none"],"area":"Area 1","L4":"Country A","L5":["none"]}},
+          {"id":"l4","label":"Place D","a":{"L1":"home","L2":"day","L3":["none"],"area":"Area 2","L4":"Country A","L5":["household","h1"]}},
+          {"id":"l5","label":"Place E","a":{"L1":"home","L2":"day","L3":["none"],"area":"Area 2","L4":"Country A","L5":["household","h2"]}}
+        ],
+        "once": {"QC1":"closest","QG2":"aware","QG4":"1y","QG5":"points","N2":"nontech","N3":"rarely","N4":"yes","N5":"somewhat","N7":"decades"}
+      },
+      "bands": {"S":"High","R":"High","C":"High","L":"Low","P":"Mid","I":"High","G":"High"},
+      "facts": {"C1":5,"C2":"others-3","C3":4,"C6":"","C7":3,"C12":2,"C13":"holders"},
+      "also": [{"pile":"p2","d":"C","band":"Low"}],
+      "floorMet": {"p1":["L"]},
+      "results": {
+        "p1": {
+          "S": {"score":5,"shown":5,"fbar":5,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C1",5,2],["KEY",5,1],["C5",5,1],["C14",5,1],["MS2",5,1]]},
+          "R": {"score":5,"shown":5,"fbar":5,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C3",5,2],["B4",5,1],["B5",5,1],["C11",5,1],["TH3",5,1],["QR1",5,1]]},
+          "C": {"score":5,"shown":5,"fbar":4.833333333333333,"shift":0.5,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C2",5,2],["C7",4,1],["QC2",5,1],["PH2",5,1],["PH4",5,1]]},
+          "L": {"score":1.25,"shown":1.5,"fbar":1.75,"shift":-0.5,"cap":5,"floor":1,"met":true,"band":"Low","factors":[["C9t",1,1],["C9n",1,1],["C9f",3,1],["QL1",2,1]]},
+          "P": {"score":3.166666666666667,"shown":3,"fbar":4.166666666666667,"shift":-1,"cap":5,"floor":4,"met":false,"band":"Mid","factors":[["C8",4,1],["QC1",5,1],["QP1",3,1],["QP2",5,1],["QP4",5,1],["MS3",3,1]]},
+          "I": {"score":5,"shown":5,"fbar":5,"shift":1,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C13",5,2],["C9s",5,1],["C9w",5,1],["QI1",5,1],["QI2",5,1],["QI3",5,1],["QI4",5,1]]},
+          "G": {"score":5,"shown":5,"fbar":4.888888888888889,"shift":1,"cap":5,"floor":4,"met":true,"band":"High","factors":[["QG1",5,1],["QG2",5,1],["QG3",5,1],["QG4",5,1],["QG5",5,1],["C12",4,1],["TH6",5,1],["PH1",5,1],["H6",5,1]]}
+        },
+        "p2": {
+          "S": {"score":3.05,"shown":3,"fbar":3.55,"shift":-0.5,"cap":5,"floor":2,"met":true,"band":"Mid","factors":[["C1",3,2],["KEY",3.75,1],["C5",5,1],["C14",3,1]]},
+          "R": {"score":5,"shown":5,"fbar":5,"shift":0,"cap":5,"floor":2,"met":true,"band":"High","factors":[["C3",5,2],["B4",5,1],["B5",5,1],["C11",5,1],["TH3",5,1],["QR1",5,1]]},
+          "C": {"score":1,"shown":1,"fbar":1,"shift":0,"cap":2,"floor":1,"met":true,"band":"Low","factors":[["C2",0,2],["SC1",3,1]]},
+          "L": {"score":5,"shown":5,"fbar":5,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C9t",5,1],["C9n",5,1],["C9f",5,1],["QL1",5,1]]},
+          "P": {"score":3.5999999999999996,"shown":3.5,"fbar":4.6,"shift":-1,"cap":5,"floor":3,"met":true,"band":"High","factors":[["C8",5,1],["QC1",5,1],["QP1",3,1],["QP2",5,1],["QP4",5,1]]},
+          "I": {"score":5,"shown":5,"fbar":5,"shift":1,"cap":5,"floor":2,"met":true,"band":"High","factors":[["C13",5,2],["C9s",5,1],["C9w",5,1],["QI1",5,1],["QI2",5,1],["QI3",5,1],["QI4",5,1]]},
+          "G": {"score":5,"shown":5,"fbar":4.444444444444445,"shift":1,"cap":5,"floor":1,"met":true,"band":"High","factors":[["QG1",3,1],["QG2",5,1],["QG3",5,1],["QG4",5,1],["QG5",5,1],["C12",2,1],["TH6",5,1],["PH1",5,1],["H6",5,1]]}
+        },
+        "p3": {
+          "S": {"score":4.714285714285714,"shown":4.5,"fbar":4.714285714285714,"shift":0,"cap":5,"floor":1,"met":true,"band":"High","factors":[["C1",4,2],["KEY",5,1],["C5",5,1],["C14",5,1],["SC2",5,1],["SC3",5,1]]},
+          "R": {"score":5,"shown":5,"fbar":5,"shift":0,"cap":5,"floor":0,"met":true,"band":"High","factors":[["C3",5,2],["B4",5,1],["B5",5,1],["C11",5,1],["TH3",5,1],["QR1",5,1]]},
+          "C": {"score":4.5,"shown":4.5,"fbar":4,"shift":0.5,"cap":5,"floor":1,"met":true,"band":"High","factors":[["C2",5,2],["QC2",0,1],["PH2",5,1],["PH4",5,1]]},
+          "L": {"score":1.75,"shown":2,"fbar":2.25,"shift":-0.5,"cap":5,"floor":0,"met":true,"band":"Low","factors":[["C9t",1,1],["C9n",3,1],["C9f",5,1],["QL1",0,1]]},
+          "P": {"score":2.6,"shown":2.5,"fbar":3.6,"shift":-1,"cap":5,"floor":4,"met":false,"band":"Mid","factors":[["C8",4,1],["QC1",5,1],["QP1",3,1],["QP2",5,1],["QP4",1,1]]},
+          "I": {"score":5,"shown":5,"fbar":5,"shift":1,"cap":5,"floor":0,"met":true,"band":"High","factors":[["C13",5,2],["C9s",5,1],["C9w",5,1],["QI1",5,1],["QI2",5,1],["QI3",5,1],["QI4",5,1]]},
+          "G": {"score":5,"shown":5,"fbar":4.888888888888889,"shift":0.5,"cap":5,"floor":1,"met":true,"band":"High","factors":[["QG1",5,1],["QG2",5,1],["QG3",5,1],["QG4",5,1],["QG5",5,1],["C12",4,1],["TH6",5,1],["PH1",5,1],["H6",5,1]]}
+        }
+      }
+    },
+    {
+      "id": "T7",
+      "name": "Timelocked inheritance",
+      "pile": "p1",
+      "brief": "The owner's two keys, at home and in a bank box, both must sign; after 12 months without movement the heir's key alone can spend; the owner refreshes yearly on a schedule and has never missed; signers from two vendors; custom miniscript, descriptor with owner and heir.",
+      "inv": {
+        "piles": [
+          {"id":"p1","label":"Savings","a":{"QC2":"none","QL1":"1y","QR1":"1y","QP1":"all","QP2":"never","QP3":"public","QP4":"no","QI1":"where","QI2":"notes","QI3":"never","QI4":"no","QG1":"no","QG3":"no","N1":"life","M1":["owner"],"P1":"savings","P2":"gt50","P3":"cond","CP1":[{"keys":["k1","k2"],"k":2,"cond":"none"},{"keys":["k3"],"k":1,"cond":"inactivity","months":12}],"CP2":"sched","cpN":12,"MS2":"two","MS3":"visible","MS4":"owner"}}
+        ],
+        "keys": [
+          {"id":"k1","label":"Key A","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l1"},"K4":"no","K5":"copies","copies":1,"SG1":"checked","SG2":"approve","SG3":"yes","SG4":"cable","SG5":"monthly","SG6":["owner"],"SG7":["none"]}},
+          {"id":"k2","label":"Key B","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"owner","at":"l2"},"K4":"no","K5":"copies","copies":1,"SG1":"checked","SG2":"no","SG3":"yes","SG4":"air","SG5":"yearly","SG6":["owner"],"SG7":["none"]}},
+          {"id":"k3","label":"Heir key","a":{"K1":"signer","K2":["only"],"K3":"signer","dev":{"by":"h1","at":"holder"},"K4":"no","K5":"copies","copies":1,"SG1":"checked","SG2":"approve","SG3":"yes","SG4":"cable","SG5":"yearly","SG6":["h1"],"SG7":["none"]}}
+        ],
+        "pieces": [
+          {"id":"b1","a":{"B1":"full","ref":"k1","B2":"owner","B3":"l2","B4":"metal","B5":"rebuild","B6":"1y"}},
+          {"id":"b2","a":{"B1":"full","ref":"k2","B2":"owner","B3":"l3","B4":"metal","B5":"rebuild","B6":"1y"}},
+          {"id":"b3","a":{"B1":"full","ref":"k3","B2":"h1","B3":"holder","B4":"metal","B5":"seen","B6":"2y"}},
+          {"id":"d1","a":{"B1":"def","ref":"p1","B2":"owner","B3":"l1","B4":"protected","B5":"rebuild","B6":"1y"}},
+          {"id":"d2","a":{"B1":"def","ref":"p1","B2":"owner","B3":"l2","B4":"protected","B5":"rebuild","B6":"1y"}},
+          {"id":"d3","a":{"B1":"def","ref":"p1","B2":"h1","B3":"holder","B4":"paper","B5":"seen","B6":"2y"}}
+        ],
+        "holders": [
+          {"id":"h1","label":"Heir 1","a":{"H1":"family","org":"","jur":"Country A","H3":"all","H4":"yes","H5":"informal","H6":"nothing","H7":["none"],"parea":"Area 1"}}
+        ],
+        "places": [
+          {"id":"l1","label":"Place A","a":{"L1":"home","L2":"minutes","L3":["none"],"area":"Area 1","L4":"Country A","L5":["household"]}},
+          {"id":"l2","label":"Place B","a":{"L1":"box","L2":"hours","L3":["none"],"area":"Area 1","L4":"Country A","L5":["staff"]}},
+          {"id":"l3","label":"Place C","a":{"L1":"property","L2":"hours","L3":["none"],"area":"Area 3","L4":"Country A","L5":["none"]}}
+        ],
+        "once": {"QC1":"closest","QG2":"unaware","QG4":"never","QG5":"none","N2":"tech","N3":"rarely","N4":"no","N5":"no","N7":"decades"}
+      },
+      "bands": {"S":"High","R":"High","C":"Low","L":"High","P":"Mid","I":"Mid","G":"Low"},
+      "alt": {"S":"Low"},
+      "facts": {"C1":2,"C1alt":1,"C2":"alone-1","C3":2,"C13first":4},
+      "results": {
+        "p1": {
+          "S": {"score":3.8333333333333335,"shown":4,"fbar":3.8333333333333335,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C1",3,2],["KEY",4,1],["C5",5,1],["C14",3,1],["MS2",5,1]]},
+          "R": {"score":3.888888888888889,"shown":4,"fbar":3.888888888888889,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C3",3,2],["B4",4.333333333333333,1],["B5",4,1],["C11",4,1],["QR1",5,1]]},
+          "C": {"score":2,"shown":2,"fbar":2,"shift":0,"cap":5,"floor":3,"met":false,"band":"Low","factors":[["C2",2,2]]},
+          "L": {"score":3.75,"shown":4,"fbar":3.75,"shift":0,"cap":5,"floor":1,"met":true,"band":"High","factors":[["C9t",3,1],["C9n",3,1],["C9f",5,1],["QL1",4,1]]},
+          "P": {"score":2.8333333333333335,"shown":3,"fbar":2.8333333333333335,"shift":0,"cap":5,"floor":3,"met":true,"band":"Mid","factors":[["C8",2,1],["QC1",5,1],["QP1",1,1],["QP2",5,1],["QP4",1,1],["MS3",3,1]]},
+          "I": {"score":2.75,"shown":3,"fbar":2.75,"shift":0,"cap":5,"floor":3,"met":true,"band":"Mid","factors":[["C13",5,2],["C9s",2,1],["C9w",3,1],["QI1",5,1],["QI2",2,1],["QI3",0,1],["QI4",0,1]]},
+          "G": {"score":0.8571428571428571,"shown":1,"fbar":0.8571428571428571,"shift":0,"cap":5,"floor":3,"met":false,"band":"Low","factors":[["QG1",1,1],["QG2",3,1],["QG3",0,1],["QG4",0,1],["QG5",0,1],["C12",2,1],["H6",0,1]]}
+        }
+      }
+    },
+    {
+      "id": "T8",
+      "name": "Spending stack",
+      "pile": "p1",
+      "brief": "Self-hosted node at home; seed in the node's own format, one paper copy at home; channel backup copied automatically elsewhere; no watchtower; admin over Tor.",
+      "inv": {
+        "piles": [
+          {"id":"p1","label":"Lightning","a":{"QC2":"none","QL1":"3m","QR1":"never","QP1":"mixedtog","QP2":"never","QP3":"own","QP4":"no","QI1":"none","QI2":"none","QI3":"never","QI4":"no","QG1":"no","QG3":"no","N1":"annoy","M1":["owner"],"P1":"spending","P2":"1to10","P3":"ln","P4":["k1"],"LN1":"own","LN2":"auto","LN3":"no","LN4":"tor","LN5":"never","LN6":"no"}}
+        ],
+        "keys": [
+          {"id":"k1","label":"Node seed","a":{"K1":"general","K2":["net"],"K3":"app","dev":{"by":"owner","at":"l1"},"K4":"no","K5":"copies","copies":1,"SG1":"right","SG2":"yes","SG3":"no","SG4":"wifi","SG5":"weekly","SG6":["owner"]}}
+        ],
+        "pieces": [
+          {"id":"b1","a":{"B1":"full","ref":"k1","B2":"owner","B3":"l1","B4":"paper","B5":"seen","B6":"2y"}},
+          {"id":"b2","a":{"B1":"chan","ref":"p1","B2":"owner","B3":"l2","B4":"file","B7":["owner"],"B5":"never","B6":"never"}}
+        ],
+        "holders": [],
+        "places": [
+          {"id":"l1","label":"Place A","a":{"L1":"home","L2":"minutes","L3":["none"],"area":"Area 1","L4":"Country A","L5":["household"]}},
+          {"id":"l2","label":"Place B","a":{"L1":"other","L2":"hours","L3":["none"],"area":"Area 2","L4":"Country A","L5":["none"]}}
+        ],
+        "once": {"QC1":"closest","QG2":"none","QG4":"never","QG5":"none","N2":"nontech","N3":"rarely","N4":"no","N5":"no","N7":"years"}
+      },
+      "bands": {"S":"Low","R":"Low","C":"Low","L":"High","P":"High","I":"Low","G":"Low"},
+      "facts": {"C1":1,"C3":1,"C11":3},
+      "floorMet": {"p1":"all"},
+      "results": {
+        "p1": {
+          "S": {"score":2,"shown":2,"fbar":2,"shift":0,"cap":2,"floor":1,"met":true,"band":"Low","factors":[["C1",1,2],["KEY",1,1],["C5",5,1],["C14",3,1],["LN3",0,1],["LN4",3,1]]},
+          "R": {"score":1.5,"shown":1.5,"fbar":1.5,"shift":0,"cap":2,"floor":1,"met":true,"band":"Low","factors":[["C3",1,2],["B4",2,1],["B5",1,1],["C11",3,1],["QR1",0,1],["LN2",4,1],["LN5",0,1]]},
+          "C": {"score":0,"shown":0,"fbar":0,"shift":0,"cap":2,"floor":0,"met":true,"band":"Low","factors":[["C2",0,2]]},
+          "L": {"score":5,"shown":5,"fbar":5,"shift":0,"cap":5,"floor":4,"met":true,"band":"High","factors":[["C9t",5,1],["C9n",5,1],["C9f",5,1],["QL1",5,1]]},
+          "P": {"score":3.4,"shown":3.5,"fbar":3.4,"shift":0,"cap":5,"floor":1,"met":true,"band":"High","factors":[["C8",5,1],["QC1",5,1],["QP1",1,1],["QP2",5,1],["QP4",1,1]]},
+          "I": {"score":0,"shown":0,"fbar":1.1111111111111112,"shift":0,"cap":0,"floor":0,"met":true,"band":"Low","factors":[["C13",0,2],["C9s",5,1],["C9w",5,1],["QI1",0,1],["QI2",0,1],["QI3",0,1],["QI4",0,1],["LN6",0,1]]},
+          "G": {"score":0.5,"shown":0.5,"fbar":0.5,"shift":0,"cap":5,"floor":0,"met":true,"band":"Low","factors":[["QG1",1,1],["QG2",0,1],["QG3",0,1],["QG4",0,1],["QG5",0,1],["C12",2,1]]}
+        }
+      }
+    }
+  ]
+}
