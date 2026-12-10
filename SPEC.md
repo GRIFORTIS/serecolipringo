@@ -35,20 +35,19 @@ Out of scope: rating products, legal or tax advice, and storing any secret.
 10. **Every result explains itself** in a sentence that points back to the answers behind it.
 11. **Fictional test setups guard the standard.** A rule change must keep their expected results, or change them on purpose and say so.
 
+Plain facts go in; the engine computes the rest.
+
 ```mermaid
----
-title: Plain facts go in; the engine computes the rest
----
 flowchart LR
-  needs["<b>Needs questions</b><br>not scored"] -->|"sets a floor per pile and domain"| floors["<b>Floors</b><br>one per domain"]
-  spine["<b>Spine questions</b><br>piles, keys, pieces,<br>holders, places"] --> inventory
-  modules["<b>Modules</b><br>open only when<br>facts call for them"] --> inventory
-  practice["<b>Practice</b><br>habits, documents"] --> inventory
-  inventory["<b>Inventory</b><br>labels and<br>relationships,<br>never secrets"] --> engine["<b>Engine</b><br>14 computed facts:<br>theft quorums,<br>losses survived,<br>coercion paths,<br>exposure, timing"]
-  engine --> scores["<b>Domain scores</b><br>per pile, capped<br>by breakers, read<br>against floors"]
+  needs["Needs questions, not scored"] -->|"sets a floor per pile and domain"| floors["Floors, one per domain"]
+  spine["Spine questions: piles, keys, pieces, holders, places"] --> inventory
+  modules["Modules, open only when facts call for them"] --> inventory
+  practice["Practice: habits, documents"] --> inventory
+  inventory["Inventory: labels and relationships, never secrets"] --> engine["Engine: theft quorums, losses survived, coercion paths, exposure, timing"]
+  engine --> scores["Domain scores per pile, capped by breakers, read against floors"]
   floors --> scores
-  scores --> outputs["<b>Outputs</b><br>shape, description,<br>gaps, find-out list"]
-  outputs --> blocks["<b>Block menu</b><br>changes to answers<br>within a budget"]
+  scores --> outputs["Outputs: shape, description, gaps, find-out list"]
+  outputs --> blocks["Block menu: changes to answers within a budget"]
   blocks -->|"a block changes answers, then the engine re-scores"| inventory
   classDef main stroke-width:3px
   class engine main
