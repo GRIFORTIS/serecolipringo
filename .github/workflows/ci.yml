@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  # A weekly canary detects the next `ubuntu-latest` migration before it
+  # reaches the explicit Ubuntu 26.04 release gate.
+  schedule:
+    - cron: '17 12 * * 3'
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Runner image for a manual CI health check'
+        required: false
+        default: 'ubuntu-26.04'
+        type: choice
+        options:
+          - ubuntu-26.04
+          - ubuntu-latest
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  secret-scan:
+    name: Secret Scanning
+    runs-on: ${{ github.event_name == 'schedule' && 'ubuntu-latest' || github.event.inputs.runner || 'ubuntu-26.04' }}
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+
+  test:
+    name: Tests
+    runs-on: ${{ github.event_name == 'schedule' && 'ubuntu-latest' || github.event.inputs.runner || 'ubuntu-26.04' }}
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Setup Node.js 24.x
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '24.x'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure CodeQL workflow is active
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          state="$(gh api "repos/${{ github.repository }}/actions/workflows/codeql.yml" --jq .state)"
+          echo "CodeQL workflow state: ${state}"
+          if [ "${state}" != "active" ]; then
+            echo "::error::CodeQL workflow is '${state}' (expected active). Re-enable with: gh workflow enable codeql.yml"
+            exit 1
+          fi
+
+      - name: Run linter (tests + serecolipringo.html scripts in place)
+        run: npm run lint
+
+      - name: Dependency audit (high/critical)
+        run: npm audit --audit-level=high
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run tests (engine in Node, then the page in Chromium)
+        run: npm test
+
+      - name: Upload Playwright report
+        if: always()
+        id: upload_playwright_report
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: playwright-report-node-24
+          path: playwright-report/
+          retention-days: 30
+
+      - name: Retry upload Playwright report (once)
+        if: always() && steps.upload_playwright_report.outcome == 'failure'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: playwright-report-node-24
+          path: playwright-report/
+          retention-days: 30
+
+      - name: Upload test artifacts
+        if: failure()
+        id: upload_test_results
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: test-results-node-24
+          path: test-results/
+          retention-days: 7
+
+      - name: Retry upload test artifacts (once)
+        if: failure() && steps.upload_test_results.outcome == 'failure'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: test-results-node-24
+          path: test-results/
+          retention-days: 7
+
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs: [secret-scan, test]
+    runs-on: ${{ github.event_name == 'schedule' && 'ubuntu-latest' || github.event.inputs.runner || 'ubuntu-26.04' }}
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Require successful security scan and tests
+        env:
+          SECRET_SCAN_RESULT: ${{ needs.secret-scan.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+        run: |
+          if [ "${SECRET_SCAN_RESULT}" != "success" ] || [ "${TEST_RESULT}" != "success" ]; then
+            echo "Required CI job failed: secret-scan=${SECRET_SCAN_RESULT}, test=${TEST_RESULT}" >&2
+            exit 1
+          fi
