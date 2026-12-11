@@ -53,6 +53,6 @@ The engine suite checks that:
 - the page stays one file that loads nothing from outside;
 - `package.json`, the page, `SPEC.md` and the vectors name one release version.
 
-The browser suite checks the board on the same setups, saved and opened files, and that the page refuses every network connection.
+The browser suite checks the board on the same setups, saved and opened files, the terms of use shown on every load, and that the page refuses every network connection.
 
 When changing a question or a scoring rule, keep the vectors' results, or change them on purpose and say why, as the specification requires.

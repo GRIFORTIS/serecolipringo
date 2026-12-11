@@ -4,6 +4,11 @@ All notable changes to the **Serecolipringo specification and setup board** will
 
 ## [Unreleased]
 
+## 0.1.1 - 2026-12-11
+
+### Added
+- Terms of use on every load, taken from DuraShare HTML: the unaudited-software notice and liability disclaimer, adapted to the setup board. The page stays locked until the box is ticked and Continue is pressed.
+
 ### Changed
 - README opens on the setup board: what the single-file tool does, and a screenshot of fictional template T3.
 
