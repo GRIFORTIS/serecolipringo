@@ -4,6 +4,9 @@ All notable changes to the **Serecolipringo specification and setup board** will
 
 ## [Unreleased]
 
+### Changed
+- README opens on the setup board: what the single-file tool does, and a screenshot of fictional template T3.
+
 ## 0.1.0 - 2026-12-10
 
 First public version: Serecolipringo **v0.1.0**.

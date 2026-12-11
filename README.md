@@ -7,9 +7,33 @@
 [![Spec: CC BY 4.0](https://img.shields.io/badge/Spec-CC%20BY%204.0-green.svg)](LICENSE-SPEC.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+![The Serecolipringo setup board with the fictional template T3 Classic 2-of-3: the owner, signers, keys and metal copies drawn as cards in two homes and an office, and, on the right, the Savings pile's seven-domain shape, its scores against their floors, and the breaker holding Coercion down](docs/images/setup-board.png)
+
+## What is this?
+
+**Draw a Bitcoin self-custody setup. See where it is weak.**
+
+`serecolipringo.html` is a setup board: a single HTML file that runs in a browser on an offline computer. Draw your setup as cards (wallets, keys, signers, backup pieces, the people who hold them and the places they are kept), link them, and answer plain questions about each card. The board scores every pile of funds in seven domains, sets each score against the floor that pile's job calls for, and says in plain sentences what holds each domain down and what is still unknown.
+
+It never asks for a secret: labels such as "Key A" or "Place B" are enough. There is no installation, no account and no internet connection. Everything is inline, with no runtime dependencies, and its content security policy blocks every network connection. Verify the file, then open it offline.
+
+**On the board, you can:**
+
+- Draw a setup as labelled cards and frames: piles, keys, signers, backup pieces, holders and places
+- Select any card to answer its questions; links and frames on the board are answers too
+- See each pile's seven-domain shape against its floors, and every pile overlaid without averaging
+- Read why each domain scored what it did, the breakers holding it down, and what is still unknown
+- Copy or save a shape report worded with labels only
+- Load the eight fictional test setups and check the page's results against the specification's
+- Save the board encrypted with a passphrase, or as a sealed copy whose key is split in two
+
+**Get it:** [latest release](https://github.com/GRIFORTIS/serecolipringo/releases/latest), then [verify before use](#verify-before-use-required) and follow [Usage](#usage).
+
+Serecolipringo is a draft. Its questions, scores and floors have **not** been independently reviewed, and it is not financial, legal or tax advice. See [Disclaimer](#disclaimer).
+
 ## SeReCoLiPrInGo
 
-Bitcoin self-custody is not one problem. It's seven: **Se**curity, **Re**silience, **Co**ercion, **Li**quidity, **Pr**ivacy, **In**heritance and **Go**vernance. They compete, so a setup that maximizes one usually pays for it in another. **SeReCoLiPrInGo** turns plain facts about a setup into seven scores for each pile of funds, each read against a floor set by what that pile is for, without ever asking for a secret. For the broader rationale, read [Self-Custody Is Not One Problem. It's Seven. Meet the SeReCoLiPrInGo.](https://grifortis.com/blogs/articles/self-custody-is-not-one-problem-its-seven-meet-the-serecolipringo)
+The board runs the Serecolipringo framework, defined in the [specification](SPEC.md). Bitcoin self-custody is not one problem. It's seven: **Se**curity, **Re**silience, **Co**ercion, **Li**quidity, **Pr**ivacy, **In**heritance and **Go**vernance. They compete, so a setup that maximizes one usually pays for it in another. **SeReCoLiPrInGo** turns plain facts about a setup into seven scores for each pile of funds, each read against a floor set by what that pile is for, without ever asking for a secret. For the broader rationale, read [Self-Custody Is Not One Problem. It's Seven. Meet the SeReCoLiPrInGo.](https://grifortis.com/blogs/articles/self-custody-is-not-one-problem-its-seven-meet-the-serecolipringo)
 
 Key features (see [How it works](#how-it-works) for details):
 - Seven domains, scored apart: no total score, and no domain hides another
@@ -19,9 +43,6 @@ Key features (see [How it works](#how-it-works) for details):
 - Breakers: one fatal answer caps a domain, however good the rest is
 - Labels, never secrets: no words, passphrases, addresses, amounts, names or locations
 - One spine for any setup, from one key with a paper copy to a multi-party estate
-- Single-file, air-gapped tool: one HTML page that blocks every network connection
-
-Serecolipringo is a draft. Its questions, scores and floors have **not** been independently reviewed, and it is not financial, legal or tax advice. See [Disclaimer](#disclaimer).
 
 ## The seven domains
 
@@ -56,29 +77,9 @@ Authorization and backup are separate layers: who may spend is asked apart from 
 - **Not** a place for secrets. The board holds labels and relationships only, and is itself sensitive: keep it apart from the pieces it describes.
 - **Not** independently reviewed; the specification and tool are published as-is.
 
-## What is this?
-
-**The Serecolipringo specification and its single-file, air-gapped setup board**
-
-This repository holds the specification, its fictional test setups, and `serecolipringo.html`: a setup board that runs the questionnaire with no installation, no internet connection, and no account. Open the verified file on an offline computer and run.
-
-**In the setup board, you can:**
-
-- Draw a setup as labelled cards and frames: piles, keys, signers, backup pieces, holders and places
-- Select any card to answer its questions; links and frames on the board are answers too
-- See each pile's seven-domain shape against its floors, and every pile overlaid without averaging
-- Read why each domain scored what it did, the breakers holding it down, and what is still unknown
-- Copy or save a shape report worded with labels only
-- Load the eight fictional test setups and check the page's results against the specification's
-- Save the board encrypted with a passphrase, or as a sealed copy whose key is split in two
-
-**Key properties:**
-- Single file (all CSS/JS inline)
-- No external dependencies at runtime
-- A content security policy that blocks every network connection
-
 ## Links
 
+- **Latest release**: [releases/latest](https://github.com/GRIFORTIS/serecolipringo/releases/latest)
 - **Specification**: [SPEC](SPEC.md)
 - **Test setups**: [test_vectors/vectors.json](test_vectors/vectors.json)
 - **TABConf 8 workshop**: [docs/workshop](docs/workshop.md)
