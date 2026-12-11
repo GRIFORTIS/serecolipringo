@@ -27,7 +27,7 @@ It never asks for a secret: labels such as "Key A" or "Place B" are enough. Ther
 - Load the eight fictional test setups and check the page's results against the specification's
 - Save the board encrypted with a passphrase, or as a sealed copy whose key is split in two
 
-**Get it:** [latest release](https://github.com/GRIFORTIS/serecolipringo/releases/latest), then [verify before use](#verify-before-use-required) and follow [Usage](#usage).
+**Get it:** [latest release](https://github.com/GRIFORTIS/serecolipringo/releases/latest), then [verify before use](#verify-before-use-required) and follow [Usage](#usage). A copy of the current board is also at [grifortis.github.io/serecolipringo](https://grifortis.github.io/serecolipringo/). Verify the release file before describing a real setup.
 
 Serecolipringo is a draft. Its questions, scores and floors have **not** been independently reviewed, and it is not financial, legal or tax advice. See [Disclaimer](#disclaimer).
 
@@ -80,6 +80,7 @@ Authorization and backup are separate layers: who may spend is asked apart from 
 ## Links
 
 - **Latest release**: [releases/latest](https://github.com/GRIFORTIS/serecolipringo/releases/latest)
+- **Board in the browser**: [grifortis.github.io/serecolipringo](https://grifortis.github.io/serecolipringo/)
 - **Specification**: [SPEC](SPEC.md)
 - **Test setups**: [test_vectors/vectors.json](test_vectors/vectors.json)
 - **TABConf 8 workshop**: [docs/workshop](docs/workshop.md)

@@ -4,6 +4,9 @@ All notable changes to the **Serecolipringo specification and setup board** will
 
 ## [Unreleased]
 
+### Added
+- The current board is served at [GitHub Pages](https://grifortis.github.io/serecolipringo/). The signed release file remains the copy to verify.
+
 ## 0.1.1 - 2026-12-11
 
 ### Added
