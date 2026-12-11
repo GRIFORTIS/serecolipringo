@@ -308,6 +308,14 @@ dialog::backdrop{background:rgba(5,8,14,.7)}
 .dlg .err{color:var(--bad);font-weight:600;margin:0}
 .dlg .ok{color:var(--good);font-weight:600;margin:0}
 dialog.wide{max-width:min(940px,96vw)}
+#terms{max-width:min(680px,94vw)}
+#terms h2,#terms .lead{text-align:center}
+#terms .lead{font-weight:600;margin:0}
+#terms ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px}
+#terms .agree{display:flex;align-items:flex-start;gap:10px}
+#terms .agree input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--gold)}
+#terms .agree label{color:var(--ink)}
+#terms .acts{justify-content:center}
 .cer{display:grid;gap:10px}
 .cer fieldset.q{margin:8px 0}
 .cer label.opt{display:grid;gap:8px;font-size:15px;font-weight:400;color:var(--ink)}
@@ -331,7 +339,7 @@ dialog.wide{max-width:min(940px,96vw)}
 <body>
 <header class="top">
   <div class="bar">
-    <div class="brand"><h1>Serecolipringo<span class="ver">v0.1.0</span></h1><span class="mark">Setup board · air-gapped · never asks for a secret · fictional examples only</span></div>
+    <div class="brand"><h1>Serecolipringo<span class="ver">v0.1.1</span></h1><span class="mark">Setup board · air-gapped · never asks for a secret · fictional examples only</span></div>
     <div class="tools">
       <select class="tb" id="ex" aria-label="Load a fictional template"><option value="">Templates…</option></select>
       <button class="tb" id="new" type="button">New</button>
@@ -402,9 +410,28 @@ dialog.wide{max-width:min(940px,96vw)}
   </details>
 </footer>
 <dialog id="dlg"><div class="dlg" id="dlgb"></div></dialog>
+<!-- Terms of use: the first thing every load shows. Only accepting them closes it. -->
+<dialog id="terms" aria-labelledby="terms-title"><div class="dlg">
+  <h2 id="terms-title">Unaudited software</h2>
+  <p class="lead">Thoroughly tested. Published in good faith, as is. Not independently reviewed. Never enter a secret.</p>
+  <h3>Terms of Use &amp; Liability Disclaimer</h3>
+  <ul>
+    <li><strong>You must verify this file's authenticity.</strong> Before describing a real setup, verify the GPG signature to ensure the file hasn't been tampered with. Instructions are in the GitHub repository README under "Verify Before Use (Required)".</li>
+    <li><strong>You must be offline.</strong> This tool is designed for air-gapped environments only. Disconnect from all networks before proceeding.</li>
+    <li><strong>You must use a secure environment.</strong> For maximum security, use a temporary, trusted operating system (e.g., Tails) or a fresh OS install on a secure computer.</li>
+    <li><strong>Labels only, never a secret.</strong> Never enter seed words, passphrases, addresses, balances, names or locations. The board maps who holds what and where, so it is sensitive itself: keep it apart from the pieces it describes.</li>
+    <li><strong>Finish the session cleanly.</strong> When done, close the page so the board is not left on screen. On Tails, also shut down the laptop — that is the OS memory wipe. This page cannot guarantee erasure of the board from browser RAM.</li>
+    <li><strong>Not advice; as-is; use at your own risk.</strong> Serecolipringo scores the shape of a setup and is not financial, legal or tax advice. This software has been thoroughly tested and is not known to contain errors. The author does not assume any responsibility for any damage, financial or other, that may result from using this software. GRIFORTIS and its contributors are not responsible for loss of funds, data corruption, or other damages.</li>
+  </ul>
+  <div class="agree">
+    <input type="checkbox" id="disclaimer-checkbox">
+    <label for="disclaimer-checkbox">I have read the disclaimer, I know exactly what I'm doing, and I'm aware of the risks.</label>
+  </div>
+  <div class="acts"><button type="button" class="btn" id="btn-continue" disabled>Continue</button></div>
+</div></dialog>
 <script>
 /* Serecolipringo assessment: question catalogue, floors and constants.
-   Wording follows SPEC.md, the Serecolipringo v0.1.0 specification.
+   Wording follows SPEC.md, the Serecolipringo v0.1.1 specification.
    Option format: [value, text, score|null, extras] where extras may hold
    cap {domain: level}, fx {domain: ±1} side effects, dk (an "I don't know"). */
 (function (root) {
@@ -696,7 +723,7 @@ dialog.wide{max-width:min(940px,96vw)}
 <script>
 /* Serecolipringo assessment engine. Pure functions: inventory in, per-pile results out.
    Implements the computed measures C1–C14, factors, side effects, breakers, floors and
-   descriptions of SPEC.md, the Serecolipringo v0.1.0 specification. Runs in the browser and in Node. */
+   descriptions of SPEC.md, the Serecolipringo v0.1.1 specification. Runs in the browser and in Node. */
 (function (root) {
   'use strict';
   const SPEC = root.SPEC;
@@ -2650,6 +2677,17 @@ dialog.wide{max-width:min(940px,96vw)}
   }
   function dialog(html) { const d = $('#dlg'); $('#dlgb').innerHTML = html; if (!d.open) d.showModal(); }
   function closeDialog() { const d = $('#dlg'); if (d.open) d.close(); }
+  // Terms of use: shown on every load. Escape does not close them, any other close reopens them, and board
+  // shortcuts stay off until they are accepted.
+  let termsAccepted = false;
+  function showTerms() {
+    const d = $('#terms'), box = $('#disclaimer-checkbox'), go = $('#btn-continue');
+    box.addEventListener('change', () => { go.disabled = !box.checked; });
+    go.addEventListener('click', () => { if (box.checked) { termsAccepted = true; d.close(); } });
+    d.addEventListener('cancel', e => e.preventDefault());
+    d.addEventListener('close', () => { if (!termsAccepted) d.showModal(); });
+    d.showModal();
+  }
   function saveDialog() {
     dialog('<h2>Save this board</h2><p style="margin:0">The file holds your board: labels, attributes and how they link, no secrets. It is still a map of who holds what, so it is encrypted. Keep it apart from the pieces it describes.</p>' +
       '<label>Passphrase <input type="password" id="pw1" autocomplete="new-password"></label><label>Repeat it <input type="password" id="pw2" autocomplete="new-password"></label>' +
@@ -4990,6 +5028,7 @@ dialog.wide{max-width:min(940px,96vw)}
     $('#dlg').addEventListener('close', () => { $('#dlg').classList.remove('wide'); cer = null; });
     $('#vectors').addEventListener('toggle', e => { if (e.target.open) renderVectors(); });
     document.addEventListener('keydown', e => {
+      if (!termsAccepted) return;
       const tag = ((document.activeElement || {}).tagName || ''), typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag);
       if ((e.ctrlKey || e.metaKey) && !typing && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redoAct(); else undo(); return; }
       if ((e.ctrlKey || e.metaKey) && !typing && e.key.toLowerCase() === 'y') { e.preventDefault(); redoAct(); return; }
@@ -5021,6 +5060,7 @@ dialog.wide{max-width:min(940px,96vw)}
   if (location.hash === '#selftest') window.__sere = { get inv() { return inv; }, get res() { return res; }, get ui() { return ui; },
     load(d) { inv = JSON.parse(JSON.stringify(d)); sample = null; hist.length = 0; redo.length = 0; ui.sel = null; ui.msel = []; ui.selL = null; fix(); render(); fitView(); } };
   start({});
+  showTerms();
 }
 
 </script>

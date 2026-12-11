@@ -31,11 +31,21 @@ export const test = base.extend({
   }, { auto: true }],
 });
 
-// Opens the page. With #selftest it exposes a read-only view of its board and results (window.__sere).
-// The board starts on template T3.
+// Opens the page and accepts its terms of use. With #selftest it exposes a read-only view of its board and results
+// (window.__sere). The board starts on template T3.
 export async function openPage(page, { selftest = true } = {}) {
   await page.goto(PAGE_URL + (selftest ? '#selftest' : ''));
+  await acceptTerms(page);
   await expect(page.locator('#sample')).toContainText('T3, ' + setup('T3').name);
+}
+
+// Every load opens the terms of use; Continue stays disabled until the box is ticked.
+export async function acceptTerms(page) {
+  await expect(page.locator('#terms')).toBeVisible();
+  await expect(page.locator('#btn-continue')).toBeDisabled();
+  await page.locator('label[for="disclaimer-checkbox"]').click();
+  await page.locator('#btn-continue').click();
+  await expect(page.locator('#terms')).toBeHidden();
 }
 
 export async function loadTemplate(page, id) {

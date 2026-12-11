@@ -35,7 +35,7 @@ gpg --import GRIFORTIS-PGP-PUBLIC-KEY.asc
 gpg --fingerprint security@grifortis.com
 # Expected: 7921 FD56 9450 8DA4 020E 671F 4CFE 6248 C57F 15DF
 
-export VERSION="v0.1.0"
+export VERSION="v0.1.1"
 # Download the six published assets for this tag:
 # serecolipringo.html, serecolipringo.html.asc,
 # CHECKSUMS.txt, CHECKSUMS.txt.asc,

@@ -16,8 +16,8 @@ Maintainer release flow for `serecolipringo`. Not part of the Serecolipringo spe
 On the target commit (normally `main` after merge):
 
 1. **CI must be green** on GitHub (`ci.yml` + `codeql.yml`). Branch ruleset enforces this for merges.
-2. `CHANGELOG.md` has the dated release section for this version (`## 0.1.0 - YYYY-MM-DD`), moved from `[Unreleased]`.
-3. `package.json` `version`, the page header in `serecolipringo.html`, `SPEC.md` ("This document defines Serecolipringo v0.1.0"), `test_vectors/vectors.json`, and the git tag all match (e.g. `0.1.0` / `v0.1.0`). The engine tests check every file against `package.json`; Release Verify checks the tag.
+2. `CHANGELOG.md` has the dated release section for this version (`## 0.1.1 - YYYY-MM-DD`), moved from `[Unreleased]`.
+3. `package.json` `version`, the page header in `serecolipringo.html`, `SPEC.md` ("This document defines Serecolipringo v0.1.1"), `test_vectors/vectors.json`, and the git tag all match (e.g. `0.1.1` / `v0.1.1`). The engine tests check every file against `package.json`; Release Verify checks the tag.
 4. A change to a question or a scoring rule keeps the test setups' results, or changes them on purpose and says why in `CHANGELOG.md`.
 5. From a clean checkout, run `npm ci`, `npm audit --audit-level=high`, `npm run lint`, and `npm test`.
 
@@ -33,7 +33,7 @@ Build into `release-assets/` at the repository root. That directory is **gitigno
 From a clean checkout at the release commit:
 
 ```bash
-export VERSION="v0.1.0"
+export VERSION="v0.1.1"
 mkdir -p release-assets
 cp serecolipringo.html "release-assets/serecolipringo.html"
 
@@ -121,7 +121,7 @@ Wait for **CI on the tag** (`ci.yml` runs on `v*` tags) to finish green before p
 Manual re-verify:
 
 ```bash
-gh workflow run release.yml -f tag=v0.1.0
+gh workflow run release.yml -f tag=v0.1.1
 ```
 
 ## Final spot-check

@@ -6,7 +6,7 @@
 >
 > Serecolipringo is a draft. Its questions, scores and floors have not been independently reviewed. It scores the shape of a self-custody setup and is not financial, legal or tax advice. **Never enter a secret: use fictional labels only.** See the organization [SECURITY](https://github.com/GRIFORTIS/.github/blob/main/SECURITY.md) policy.
 
-This document defines Serecolipringo v0.1.0. Serecolipringo turns plain facts about a self-custody setup into seven domain scores per pile, each judged against a floor set by the owner's needs, without ever asking for a secret. The same spine of questions serves a single key with one paper backup and a multi-party estate. Extra modules appear only when a setup has the features they cover.
+This document defines Serecolipringo v0.1.1. Serecolipringo turns plain facts about a self-custody setup into seven domain scores per pile, each judged against a floor set by the owner's needs, without ever asking for a secret. The same spine of questions serves a single key with one paper backup and a multi-party estate. Extra modules appear only when a setup has the features they cover.
 
 ## Scope
 
@@ -495,4 +495,4 @@ T6 is an inheritance-first design: its surrender pile is expected to score Low o
 
 ## Conformance
 
-Canonical vectors are in [test_vectors/vectors.json](test_vectors/vectors.json). Implementations claiming Serecolipringo v0.1.0 compatibility must reproduce every setup's results there: per pile and domain, the score, the shown score, the floor, the band and every factor.
+Canonical vectors are in [test_vectors/vectors.json](test_vectors/vectors.json). Implementations claiming Serecolipringo v0.1.1 compatibility must reproduce every setup's results there: per pile and domain, the score, the shown score, the floor, the band and every factor.

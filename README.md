@@ -116,7 +116,7 @@ gpg --fingerprint security@grifortis.com
 
 ```bash
 # Replace VERSION with the release to verify
-VERSION="v0.1.0"
+VERSION="v0.1.1"
 curl -fsSL -O "https://github.com/GRIFORTIS/serecolipringo/releases/download/${VERSION}/serecolipringo.html"
 curl -fsSL -O "https://github.com/GRIFORTIS/serecolipringo/releases/download/${VERSION}/serecolipringo.html.asc"
 curl -fsSL -O "https://github.com/GRIFORTIS/serecolipringo/releases/download/${VERSION}/CHECKSUMS.txt"
@@ -159,7 +159,7 @@ Maintainers: see [`RELEASE.md`](./RELEASE.md) for the signed-tag release process
 
 ## Conformance Validation
 
-The eight fictional test setups in [test_vectors/vectors.json](test_vectors/vectors.json) are the canonical vectors. Implementations claiming Serecolipringo v0.1.0 compatibility must reproduce every setup's results: per pile and domain, the score, the shown score, the floor, the band and every factor. The tests also check that the page's answer scores, breakers, side effects and base floors match the tables in [SPEC.md](SPEC.md).
+The eight fictional test setups in [test_vectors/vectors.json](test_vectors/vectors.json) are the canonical vectors. Implementations claiming Serecolipringo v0.1.1 compatibility must reproduce every setup's results: per pile and domain, the score, the shown score, the floor, the band and every factor. The tests also check that the page's answer scores, breakers, side effects and base floors match the tables in [SPEC.md](SPEC.md).
 
 Tests run automatically in CI on every push/PR.
 

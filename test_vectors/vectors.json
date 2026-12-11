@@ -1,6 +1,6 @@
 {
   "format": "serecolipringo-test-vectors",
-  "spec": "SPEC.md, Serecolipringo v0.1.0",
+  "spec": "SPEC.md, Serecolipringo v0.1.1",
   "about": [
     "The eight fictional test setups of SPEC.md (Test setups). Every label, place and person is invented, and no setup holds a secret.",
     "inv is the full inventory, exactly as serecolipringo.html embeds and evaluates it.",
