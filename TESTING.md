@@ -50,9 +50,10 @@ The engine suite checks that:
 
 - every setup reproduces its vector: per pile and domain, the score, the shown score, the floor, the band and every factor;
 - the page's answer scores, breakers, side effects and base floors match the question and floor tables in [SPEC.md](SPEC.md);
-- the page stays one file that loads nothing from outside;
+- the page asks each element's questions in SPEC.md's asking order, and words each domain's question as SPEC.md does;
+- the page stays one file that loads nothing from outside, links nowhere, and carries its MIT license word for word;
 - `package.json`, the page, `SPEC.md` and the vectors name one release version.
 
-The browser suite checks the board on the same setups, saved and opened files, the terms of use shown on every load, and that the page refuses every network connection.
+The browser suite checks the board on the same setups, the question order of every panel, saved and opened files, the terms of use shown on every load, the notes in the left bar and a page that fits a laptop screen, and that the page refuses every network connection.
 
 When changing a question or a scoring rule, keep the vectors' results, or change them on purpose and say why, as the specification requires.

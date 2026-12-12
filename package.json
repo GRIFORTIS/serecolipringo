@@ -1,6 +1,6 @@
 {
   "name": "serecolipringo",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Tests and lint for serecolipringo.html, the Serecolipringo setup board. The page itself has no dependencies and no build step.",
   "type": "module",

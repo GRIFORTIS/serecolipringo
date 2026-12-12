@@ -1,5 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+MIT License
+
+Copyright (c) 2026 GRIFORTIS - Renato Schiavinato Lopez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The Serecolipringo specification this page implements (SPEC.md) is licensed
+under CC BY 4.0. Source, signed releases and issues:
+github.com/GRIFORTIS/serecolipringo
+-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -52,17 +79,21 @@ button,select,input,textarea{font:inherit;color:inherit}
 /* layout */
 .app{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px max(1.6vw,14px) 24px}
 @media(min-width:1100px){
+  /* the page fits the window: the palette and the panel scroll on their own, and never hand their scroll to the page */
   .app{grid-template-columns:168px minmax(0,1fr) clamp(360px,29vw,460px);gap:12px;height:calc(100vh - var(--top));min-height:560px;padding-bottom:12px}
-  .palette{overflow:auto}
+  .lbar{display:flex;flex-direction:column;min-height:0}
+  .palette{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+  .notes{flex:none}
   .stage{display:flex;flex-direction:column;min-height:0}
   .boardwrap{flex:1;min-height:0}
   .side{display:flex;flex-direction:column;min-height:0}
-  .panel{flex:1;min-height:0;overflow:auto}
+  .panel{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 }
 @media(max-width:1099px){.boardwrap{height:min(68vh,640px)}.palette{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.palette .pgrp,.palette .phint{display:none}.palette .pitems{display:flex;gap:6px;flex:none}.pal{flex:none;width:86px}}
 @media(pointer:coarse){.legend .hint{display:none}}
-/* palette */
-.palette{background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:10px}
+/* left bar: the palette, then the notes and the license line */
+.lbar{background:var(--card);border:1px solid var(--hair);border-radius:12px}
+.palette{padding:10px}
 .pgrp{margin:6px 2px 6px;font:800 10.5px var(--sans);color:var(--mute);text-transform:uppercase;letter-spacing:.12em}
 .pgrp:first-child{margin-top:0}
 .pitems{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -71,6 +102,12 @@ button,select,input,textarea{font:inherit;color:inherit}
 .pal:active{cursor:grabbing}
 .pal svg{width:26px;height:26px;overflow:visible}
 .phint{margin:10px 2px 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.notes{display:grid;justify-items:start;margin:0 10px;padding:6px 0 10px;border-top:1px solid var(--hair)}
+.note{min-height:28px;padding:3px 0;border:0;background:none;cursor:pointer;text-align:left;font:600 12.5px/1.3 var(--sans);color:var(--ink);text-decoration:underline dashed var(--gold);text-underline-offset:3px}
+.note:hover{color:var(--acc-ink)}
+.legal{margin:6px 0 0;font-size:11.5px;line-height:1.45;color:var(--mute)}
+.legal code{font:11px var(--mono);overflow-wrap:anywhere}
+@media(max-width:1099px){.notes{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}.legal{flex-basis:100%;margin-top:2px}}
 /* board */
 .boardwrap{position:relative;border:1px solid var(--hair);border-radius:12px;background:var(--canvas);overflow:hidden;box-shadow:0 4px 20px var(--shadow)}
 #board{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -263,6 +300,9 @@ th{text-align:left;font:800 11px var(--sans);text-transform:uppercase;letter-spa
 td,tbody th{border-bottom:1px solid var(--hair);padding:6px 6px 6px 0;vertical-align:middle;font-size:15px;color:var(--ink);font-weight:500;text-transform:none;letter-spacing:0}
 .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:var(--mono)}
 .why{background:none;border:0;padding:0;cursor:pointer;color:var(--ink);text-decoration:underline dashed var(--gold);text-underline-offset:4px;font-weight:700;min-height:30px;text-align:left}
+tr.dr>*{border-bottom:0;padding-bottom:0}
+.dqrow td{padding:0 6px 7px 0;font-size:12.5px;line-height:1.3;font-weight:400;color:var(--mute)}
+.dlook{margin:0 0 8px}
 .st{font-size:13.5px;font-weight:700;line-height:1.3}
 .st .g{color:var(--good)}.st .b{color:var(--bad)}
 .whyrow td{background:var(--panel);font-size:14px;padding:10px}
@@ -287,13 +327,17 @@ details.sec li{margin:5px 0}
 .jump{background:none;border:0;padding:0;color:var(--acc-ink);text-decoration:underline dashed;text-underline-offset:3px;cursor:pointer;text-align:left;font-size:15px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .scroll{overflow-x:auto}
-/* footer and dialogs */
-.foot{padding:4px max(1.6vw,14px) 40px}
-.foot details{border-top:1px solid var(--hair);padding:10px 0}
-.foot summary{cursor:pointer;font:800 14px var(--sans);text-transform:uppercase;letter-spacing:.06em;min-height:42px;display:flex;align-items:center}
-.foot ul{max-width:96ch;padding-left:20px;color:var(--ink)}
-.foot li{margin:6px 0}
-.foot code{font:13px var(--mono);background:var(--input);padding:.15em .4em;border-radius:4px;overflow-wrap:anywhere}
+/* notes from the left bar, and dialogs */
+.nt{display:grid;gap:12px}
+.nt p,.nt ul,.nt dl{margin:0}
+.nt .acts{margin:4px 0 0}
+.nlist{padding-left:20px;display:grid;gap:8px}
+.doms{display:grid;gap:12px}
+.doms dt{font:800 13px var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.doms dd{margin:2px 0 0}
+.dask{display:block;font-weight:600}
+.dwhat{display:block;font-size:14px;color:var(--mute)}
+#vnotes:empty{display:none}
 .vt td,.vt th{font-size:14px}
 .vt .x{color:var(--bad);font-weight:700}
 .disclaimer{font-size:13px;color:var(--mute);border-top:1px solid var(--hair);padding-top:14px;margin-top:8px}
@@ -316,6 +360,7 @@ dialog.wide{max-width:min(940px,96vw)}
 #terms .agree input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--gold)}
 #terms .agree label{color:var(--ink)}
 #terms .acts{justify-content:center}
+#terms code{font:13px var(--mono);overflow-wrap:anywhere}
 .cer{display:grid;gap:10px}
 .cer fieldset.q{margin:8px 0}
 .cer label.opt{display:grid;gap:8px;font-size:15px;font-weight:400;color:var(--ink)}
@@ -339,7 +384,7 @@ dialog.wide{max-width:min(940px,96vw)}
 <body>
 <header class="top">
   <div class="bar">
-    <div class="brand"><h1>Serecolipringo<span class="ver">v0.1.1</span></h1><span class="mark">Setup board · air-gapped · never asks for a secret · fictional examples only</span></div>
+    <div class="brand"><h1>Serecolipringo<span class="ver">v0.1.2</span></h1><span class="mark">Setup board · air-gapped · never asks for a secret · fictional examples only</span></div>
     <div class="tools">
       <select class="tb" id="ex" aria-label="Load a fictional template"><option value="">Templates…</option></select>
       <button class="tb" id="new" type="button">New</button>
@@ -354,7 +399,15 @@ dialog.wide{max-width:min(940px,96vw)}
   <p class="sample" id="sample"></p>
 </header>
 <main class="app">
-  <nav class="palette" id="palette" aria-label="Add to the board"></nav>
+  <div class="lbar">
+    <nav class="palette" id="palette" aria-label="Add to the board"></nav>
+    <div class="notes" role="group" aria-label="About the board">
+      <button type="button" class="note" data-note="domains">The seven domains</button>
+      <button type="button" class="note" data-note="templates">Templates: what the rules produce</button>
+      <button type="button" class="note" data-note="offline">Running it offline</button>
+      <p class="legal" id="legal">© 2026 GRIFORTIS. Released under the MIT License. Source, signed releases and issues: <code>github.com/GRIFORTIS/serecolipringo</code></p>
+    </div>
+  </div>
   <section class="stage" aria-label="Setup board">
     <div class="boardwrap" id="bw">
       <svg id="board" role="group" aria-label="Setup board: cards for wallets, keys, ceremonies, backups and people; frames for places and areas">
@@ -391,24 +444,33 @@ dialog.wide{max-width:min(940px,96vw)}
   </aside>
 </main>
 <div class="chooser" id="chooser" hidden role="dialog" aria-label="What does this link mean?"></div>
-<footer class="foot">
-  <details id="offline-info">
-    <summary>Running it offline</summary>
-    <ul>
-      <li>This page is one self-contained file. Save it, copy it to the computer you want to use, and open it in any current browser. It needs no internet and no installation.</li>
-      <li>The file carries its own security policy that blocks every network connection, so it cannot send anything even on a connected computer.</li>
-      <li>Save writes your board to a file encrypted with a passphrase you choose; Open reads it back. Keep that file apart from the things it describes.</li>
-      <li>In Tor Browser, for example on Tails, the safer security levels may block the page's scripts; the standard level runs it.</li>
-    </ul>
-    <p class="disclaimer">Use only fictional labels: never seed words, passphrases, addresses, balances, names or locations. This tool scores the shape of a setup; it is not financial or legal advice.</p>
-  </details>
-  <details id="vectors">
-    <summary>Templates: what the rules produce</summary>
-    <p class="small">The eight fictional setups from the spec, run through this page's engine. Each cell is the computed score; a cross marks a band that differs from the spec's expectation. Click one to load it.</p>
-    <div class="scroll" id="vt"></div>
-    <ul class="small" id="vnotes"></ul>
-  </details>
-</footer>
+<!-- The left bar's notes. Each opens in the dialog below, over the board. The board's script fills in the domains
+     from SPEC.md's table, which the page carries word for word, and the templates table from its own engine. -->
+<template id="note-domains"><div class="nt">
+  <h2 tabindex="-1">The seven domains</h2>
+  <p>Self-custody is not one problem. It's seven. The board scores every wallet from 0 to 5 in each domain, and the wallet's job sets the floor each score must reach: a spending wallet must be quick to use, a savings wallet hard to steal and hard to lose. The domains compete, so a setup that maximizes one usually pays for it in another. There is no total score.</p>
+  <dl class="doms" id="doms"></dl>
+  <p class="small">Click a domain's name in the score table to see the answers behind its score.</p>
+  <div class="acts"><button type="button" class="btn ghost" data-close="1">Close</button></div>
+</div></template>
+<template id="note-templates"><div class="nt">
+  <h2 tabindex="-1">Templates: what the rules produce</h2>
+  <p class="small">The eight fictional setups from the spec, run through this page's engine. Each cell is the computed score; a cross marks a band that differs from the spec's expectation. Click one to load it.</p>
+  <div class="scroll" id="vt"></div>
+  <ul class="small" id="vnotes"></ul>
+  <div class="acts"><button type="button" class="btn ghost" data-close="1">Close</button></div>
+</div></template>
+<template id="note-offline"><div class="nt">
+  <h2 tabindex="-1">Running it offline</h2>
+  <ul class="nlist">
+    <li>This page is one self-contained file. Save it, copy it to the computer you want to use, and open it in any current browser. It needs no internet and no installation.</li>
+    <li>The file carries its own security policy that blocks every network connection, so it cannot send anything even on a connected computer.</li>
+    <li>Save writes your board to a file encrypted with a passphrase you choose; Open reads it back. Keep that file apart from the things it describes.</li>
+    <li>In Tor Browser, for example on Tails, the safer security levels may block the page's scripts; the standard level runs it.</li>
+  </ul>
+  <p class="disclaimer">Use only fictional labels: never seed words, passphrases, addresses, balances, names or locations. This tool scores the shape of a setup; it is not financial or legal advice.</p>
+  <div class="acts"><button type="button" class="btn ghost" data-close="1">Close</button></div>
+</div></template>
 <dialog id="dlg"><div class="dlg" id="dlgb"></div></dialog>
 <!-- Terms of use: the first thing every load shows. Only accepting them closes it. -->
 <dialog id="terms" aria-labelledby="terms-title"><div class="dlg">
@@ -416,8 +478,8 @@ dialog.wide{max-width:min(940px,96vw)}
   <p class="lead">Thoroughly tested. Published in good faith, as is. Not independently reviewed. Never enter a secret.</p>
   <h3>Terms of Use &amp; Liability Disclaimer</h3>
   <ul>
-    <li><strong>You must verify this file's authenticity.</strong> Before describing a real setup, verify the GPG signature to ensure the file hasn't been tampered with. Instructions are in the GitHub repository README under "Verify Before Use (Required)".</li>
-    <li><strong>You must be offline.</strong> This tool is designed for air-gapped environments only. Disconnect from all networks before proceeding.</li>
+    <li><strong>You must verify this file's authenticity.</strong> Before describing a real setup, verify the GPG signature to ensure the file hasn't been tampered with. Instructions are in the README at <code>github.com/GRIFORTIS/serecolipringo</code>, under "Verify Before Use (Required)".</li>
+    <li><strong>For your real setup, go offline.</strong> An online copy is for trying the fictional templates. To describe your own setup, use the verified file on an offline computer, disconnected from all networks.</li>
     <li><strong>You must use a secure environment.</strong> For maximum security, use a temporary, trusted operating system (e.g., Tails) or a fresh OS install on a secure computer.</li>
     <li><strong>Labels only, never a secret.</strong> Never enter seed words, passphrases, addresses, balances, names or locations. The board maps who holds what and where, so it is sensitive itself: keep it apart from the pieces it describes.</li>
     <li><strong>Finish the session cleanly.</strong> When done, close the page so the board is not left on screen. On Tails, also shut down the laptop — that is the OS memory wipe. This page cannot guarantee erasure of the board from browser RAM.</li>
@@ -431,20 +493,37 @@ dialog.wide{max-width:min(940px,96vw)}
 </div></dialog>
 <script>
 /* Serecolipringo assessment: question catalogue, floors and constants.
-   Wording follows SPEC.md, the Serecolipringo v0.1.1 specification.
+   Wording follows SPEC.md, the Serecolipringo v0.1.2 specification.
    Option format: [value, text, score|null, extras] where extras may hold
    cap {domain: level}, fx {domain: ±1} side effects, dk (an "I don't know"). */
 (function (root) {
   'use strict';
   const DOMS = ['S', 'R', 'C', 'L', 'P', 'I', 'G'];
   const DNAME = { S: 'Security', R: 'Resilience', C: 'Coercion', L: 'Liquidity', P: 'Privacy', I: 'Inheritance', G: 'Governance' };
+  // SPEC.md, "The seven domains": the question each domain asks of a pile, and what it looks at
+  const DASK = {
+    S: 'Can someone steal it?',
+    R: 'Can it be lost?',
+    C: 'Can someone force the owner to hand it over?',
+    L: 'Can the owner spend it when needed?',
+    P: 'Who can find out about it?',
+    I: 'Can successors reach it without the owner?',
+    G: 'Will it still hold as people, places and laws change?'
+  };
+  const DLOOK = {
+    S: 'How many independent people or places it takes to spend without the owner, how each key was made and kept, who sees a key when it is rebuilt, and whether a theft would be noticed and answered',
+    R: 'How many independent events it survives, such as a fire, a failed device, a holder gone or a forgotten passphrase; what the backups are made of and whether they were checked; whether recovery was rehearsed; and whether it depends on one vendor',
+    C: 'How fast the owner alone could move it under threat, and what stands in the way: other people who must act, the checks and waiting periods they apply, and a duress procedure',
+    L: 'How long a routine spend takes and how many things it needs, how long it takes if the usual signer fails, and when the full routine was last used',
+    P: 'Who can see its balance and history, who could know the owner holds bitcoin, where the coins came from, address reuse, coin control, and what a spend shows on-chain',
+    I: 'Whether successors can recover it without the owner and how long that takes, whether one of them knows it exists, the form of the succession procedure, whether it was rehearsed, and whether someone can act if the owner is alive but unable to',
+    G: 'Written rules for changing the setup, a person named to run a succession, records of how the coins were acquired, regular reviews, wills that mention it, agreements with holders and how they are replaced, and how many jurisdictions could reach it'
+  };
   const DK = { dk: 1 };
   const Q = {};
-  const ORDER = { pile: [], key: [], split: [], piece: [], holder: [], place: [], once: [] };
   function q(id, ent, mod, text, opts, more) {
     const o = (opts || []).map(([v, t, s, x]) => Object.assign({ v, t, s: s === undefined ? null : s }, x || {}));
     Q[id] = Object.assign({ id, ent, mod, text, o, type: 'one' }, more || {});
-    ORDER[ent].push(id);
     return Q[id];
   }
   // Area-wide disasters, for shared fate (L3, H7)
@@ -636,8 +715,10 @@ dialog.wide{max-width:min(940px,96vw)}
   q('CU4', 'pile', 'CU', 'Can successors claim the account, and do they know how?', [
     ['no', 'No', 0], ['process', 'The provider has a process, unknown to successors', 2], ['yes', 'Yes, and it is in the succession procedure', 5]]);
   q('SC1', 'pile', 'SC', 'Would it look like everything to someone who knows the owner holds bitcoin?', [['no', 'No', 0], ['maybe', 'Maybe', 3], ['yes', 'Yes', 5]]);
-  q('SC2', 'pile', 'SC', 'Who watches it, and does watching reveal it?', [
-    ['none', 'No one', 0], ['owner', 'The owner, with a watch-only wallet', 3], ['delegate', 'A delegate, so the owner can deny knowing it', 5]]);
+  // read from M1, never asked: a canary that only others watch lets the owner deny knowing it
+  q('SC2', 'pile', 'SC', 'Can the owner deny knowing it?', [
+    ['none', 'No one watches it', 0], ['owner', 'The owner is among its watchers, or an alert service is the only one', 3],
+    ['delegate', 'People or organizations other than the owner watch it, and the owner does not', 5]], { read: 'M1' });
   q('SC3', 'pile', 'SC', 'What happens when it moves?', [
     ['none', 'Nothing defined', 0], ['investigate', 'Investigate', 2], ['rotate', 'Rotate the affected key with the remaining quorum, by a written procedure', 5]]);
 
@@ -708,14 +789,21 @@ dialog.wide{max-width:min(940px,96vw)}
   BASE.other = BASE.reserve;
   // Quick first pass: the spec's ~18 answers.
   const QUICK = ['P1', 'P2', 'P3', 'P4', 'K1', 'K2', 'K3', 'K4', 'K5', 'SG6', 'SP1', 'B1', 'B2', 'B3', 'B5', 'B6', 'B7', 'H7', 'L2', 'L3', 'PP1', 'QC1', 'QI1'];
-  // each follow-up sits right after the question that opens it
-  const moveAfter = (ent, ids, after) => { const o = ORDER[ent]; ids.forEach(id => o.splice(o.indexOf(id), 1)); o.splice(o.indexOf(after) + 1, 0, ...ids); };
-  moveAfter('pile', ['N1'], 'P2'); moveAfter('pile', ['QG3'], 'QP1'); moveAfter('pile', ['M1'], 'QP3');
-  moveAfter('key', ['SG1', 'SG2', 'SG3', 'SG4', 'SG5', 'SG6', 'SG7'], 'K3'); moveAfter('key', ['PP1', 'PP2', 'PP3'], 'K4');
-  moveAfter('piece', ['B8'], 'B1'); moveAfter('piece', ['B7'], 'B4'); moveAfter('split', ['TH7'], 'TH3');
+  // SPEC.md, "Asking order": each element's questions by subject, each follow-up right after the question that opens it.
+  // SC2 is read from M1, so it is never asked.
+  const ORDER = {
+    pile: ['P1', 'P2', 'N1', 'P3', 'P4', 'CP1', 'CP2', 'MS1', 'MS2', 'MS3', 'MS4', 'LN1', 'LN2', 'LN5', 'LN3', 'LN4', 'LN6', 'CU1', 'CU2', 'CU3', 'CU4', 'SC1',
+      'QP1', 'QG3', 'QP4', 'QL1', 'QP2', 'QP3', 'M1', 'SC3', 'QC2', 'QR1', 'QI1', 'QI2', 'QI3', 'QI4', 'QG1'],
+    key: ['K1', 'K2', 'K3', 'SG1', 'SG2', 'SG3', 'SG4', 'SG5', 'SG6', 'SG7', 'K4', 'PP1', 'PP2', 'PP3', 'K5'],
+    split: ['SP1', 'TH1', 'TH4', 'TH2', 'TH5', 'TH3', 'TH7', 'TH6'],
+    piece: ['B1', 'B8', 'B2', 'B3', 'B4', 'B7', 'B5', 'B6'],
+    holder: ['H1', 'H2', 'H7', 'H3', 'H4', 'H6', 'H5', 'PH2', 'PH3', 'PH4', 'PH5', 'PH1'],
+    place: ['L1', 'L2', 'L5', 'L3', 'L4'],
+    once: ['QC1', 'QG2', 'QG5', 'QG4', 'N2', 'N3', 'N4', 'N5', 'N7']
+  };
   // every question's answers run from "I don't know" up to the best answer: "I don't know" always comes first
   Object.values(Q).forEach(q => { const i = (q.o || []).findIndex(o => o.v === 'dk'); if (i > 0) q.o.unshift(q.o.splice(i, 1)[0]); });
-  const api = { DOMS, DNAME, Q, ORDER, MODS, JOBS, BASE, QUICK, TH2_BY };
+  const api = { DOMS, DNAME, DASK, DLOOK, Q, ORDER, MODS, JOBS, BASE, QUICK, TH2_BY };
   root.SPEC = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -723,7 +811,7 @@ dialog.wide{max-width:min(940px,96vw)}
 <script>
 /* Serecolipringo assessment engine. Pure functions: inventory in, per-pile results out.
    Implements the computed measures C1–C14, factors, side effects, breakers, floors and
-   descriptions of SPEC.md, the Serecolipringo v0.1.1 specification. Runs in the browser and in Node. */
+   descriptions of SPEC.md, the Serecolipringo v0.1.2 specification. Runs in the browser and in Node. */
 (function (root) {
   'use strict';
   const SPEC = root.SPEC;
@@ -1231,7 +1319,7 @@ dialog.wide{max-width:min(940px,96vw)}
         if (id === 'P4') return ['single', 'multi', 'ln'].includes(a.P3);
         if (id === 'MS1') return a.P3 === 'multi';
         if (id === 'SC1') return a.P1 === 'surrender';
-        if (id === 'SC2' || id === 'SC3') return a.P1 === 'canary';
+        if (id === 'SC3') return a.P1 === 'canary';
         if (q.mod) return mods.includes(q.mod);
         return true;
       });
@@ -1598,11 +1686,18 @@ dialog.wide{max-width:min(940px,96vw)}
       }
       return uniq(need);
     }
+    // who watches a pile (M1): the owner, anyone on the list or an alert service
+    const watching = p => watchers(p).filter(w => w === 'owner' || w === 'alert' || !!ix.holder[w]);
+    // SC2, read from M1: a canary that only others watch lets the owner deny knowing it
+    const canaryWatch = c => {
+      const ws = watching(c);
+      return !ws.length ? 'none' : ws.includes('owner') || ws.every(w => w === 'alert') ? 'owner' : 'delegate';
+    };
     function detection(p) {
       const kids = pileKeyIds(p);
       const can = ix.piles.filter(c => c !== p && c.a.P1 === 'canary' && pileKeyIds(c).some(id => kids.includes(id)));
-      const watched = watchers(p).some(w => w === 'owner' || w === 'alert' || !!ix.holder[w]) || (p.a.P1 === 'canary' && ['owner', 'delegate'].includes(p.a.SC2));
-      const cw = can.filter(c => ['owner', 'delegate'].includes(c.a.SC2));
+      const watched = watching(p).length > 0;
+      const cw = can.filter(c => watching(c).length > 0);
       const resp = cw.some(c => c.a.SC3 === 'rotate') || (p.a.P1 === 'canary' && p.a.SC3 === 'rotate' && watched);
       const nt = noticed(p);
       const score = !(watched || cw.length || nt.length) ? 1 : resp ? 5 : 3;
@@ -1672,7 +1767,7 @@ dialog.wide{max-width:min(940px,96vw)}
       if (pileMods(p).includes('MS')) ans('S', 'MS2', 'Signer vendors');
       if (a.P3 === 'ln') { ans('S', 'LN3', 'Watchtower'); ans('S', 'LN4', 'Admin interfaces'); }
       if (a.P3 === 'provider') ans('S', 'CU1', 'Providers');
-      if (a.P1 === 'canary') { ans('S', 'SC2', 'Who watches the canary'); ans('S', 'SC3', 'Canary response'); }
+      if (a.P1 === 'canary') { ans('S', 'SC2', 'Who watches the canary', { a: { SC2: answered(p, 'M1') ? canaryWatch(p) : undefined } }); ans('S', 'SC3', 'Canary response'); }
       if (k1 === 1) cap('S', 2, 'One agent could spend it without the owner: ' + groupLabel(M.C1.org.sets[0][0]), 'Split what spending needs so no single person, organization or place holds enough.', 'measure');
       M.C6.forEach(c => eff('S', -1, c.key + ' signs weekly and also serves ' + list(c.others)));
       for (const k of ks) {
@@ -2098,7 +2193,7 @@ dialog.wide{max-width:min(940px,96vw)}
     piles: [
       { id: 'p1', label: 'Vault', a: { QC2: 'written', QL1: 'gt1y', QR1: '1y', QP1: 'mixedapart', QP2: 'never', QP3: 'own', QP4: 'yes', QI1: 'where', QI2: 'pro', QI3: '2y', QI4: 'legal', QG1: 'written', QG3: 'complete', N1: 'life', M1: ['owner'], P1: 'savings', P2: 'gt50', P3: 'multi', k: 2, P4: ['k1', 'k2'], MS1: 'standard', MS2: 'two', MS3: 'visible', MS4: 'owner' } },
       { id: 'p2', label: 'Reserve', a: { QC2: 'none', QL1: '3m', QR1: '1y', QP1: 'mixedapart', QP2: 'never', QP3: 'own', QP4: 'yes', QI1: 'where', QI2: 'pro', QI3: '2y', QI4: 'legal', QG1: 'verbal', QG3: 'complete', N1: 'setback', M1: ['owner'], P1: 'surrender', P2: '1to10', P3: 'single', P4: ['k1'], SC1: 'maybe' } },
-      { id: 'p3', label: 'Canary', a: { QC2: 'none', QL1: 'never', QR1: '1y', QP1: 'mixedapart', QP2: 'never', QP3: 'own', QP4: 'no', QI1: 'where', QI2: 'pro', QI3: '2y', QI4: 'legal', QG1: 'written', QG3: 'complete', N1: 'annoy', M1: ['h11'], P1: 'canary', P2: 'lt1', P3: 'single', P4: ['k2'], SC2: 'delegate', SC3: 'rotate' } }
+      { id: 'p3', label: 'Canary', a: { QC2: 'none', QL1: 'never', QR1: '1y', QP1: 'mixedapart', QP2: 'never', QP3: 'own', QP4: 'no', QI1: 'where', QI2: 'pro', QI3: '2y', QI4: 'legal', QG1: 'written', QG3: 'complete', N1: 'annoy', M1: ['h11'], P1: 'canary', P2: 'lt1', P3: 'single', P4: ['k2'], SC3: 'rotate' } }
     ],
     keys: [
       { id: 'k1', label: 'Key A', a: { K1: 'physdoc', K2: ['airgap'], K3: 'signer', dev: { by: 'owner', at: 'l1' }, K4: 'no', K5: 'shares', SG1: 'checked', SG2: 'yes', SG3: 'yes', SG4: 'bt', SG5: 'weekly', SG6: ['owner'], SG7: ['none'] } },
@@ -2221,7 +2316,7 @@ dialog.wide{max-width:min(940px,96vw)}
 </script>
 <script>
 {
-  const { Q, DOMS, DNAME, JOBS, MODS, QUICK, ORDER } = window.SPEC;
+  const { Q, DOMS, DNAME, DASK, DLOOK, JOBS, MODS, QUICK, ORDER } = window.SPEC;
   const EN = window.ENGINE, VEC = window.VECTORS || [];
   const $ = (s, r = document) => r.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2230,7 +2325,9 @@ dialog.wide{max-width:min(940px,96vw)}
   const W = s => String(s ?? '').replace(/\bpiles\b/g, 'wallets').replace(/\bpile\b/g, 'wallet');
   // element ids: 48 bits from the browser's cryptographic generator, always 12 hexadecimal characters after the prefix
   const uid = p => p + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
-  const PRACTICE = ['QC2', 'QL1', 'QR1', 'QP1', 'QG3', 'QP2', 'QP3', 'M1', 'QP4', 'QI1', 'QI2', 'QI3', 'QI4', 'QG1'];
+  // a wallet's practice questions under their subjects, in SPEC.md's asking order; on a canary, its response (SC3) follows its watchers
+  const PRACTICE = [['The coins and their use', ['QP1', 'QG3', 'QP4', 'QL1', 'QP2', 'QP3']], ['Theft, coercion and loss', ['M1', 'SC3', 'QC2', 'QR1']],
+    ['Succession and changes to the setup', ['QI1', 'QI2', 'QI3', 'QI4', 'QG1']]];
   // every number shown is rounded to the nearest half point, like the scores; the math stays exact
   const fmt = v => { const h = EN.half(v); return h.toFixed(Number.isInteger(h) ? 0 : 1); };
   let inv, ui, eng, res, hist = [], redo = [], dirty = false, sample = null, edited = false, ro = null, typing = null;
@@ -2468,11 +2565,16 @@ dialog.wide{max-width:min(940px,96vw)}
   const visMissing = p => p.missing.filter(m => show(m.qid));
   const shortQ = qid => { const t = Q[qid].text; return t.length > 70 ? t.slice(0, 68) + '…' : t; };
   const jumpLi = m => '<li><button type="button" class="jump" data-jump="' + esc(m.kind + '|' + m.id + '|' + m.qid) + '">' + esc(m.label) + ', ' + m.qid + '</button> <span class="small">' + esc(W(shortQ(m.qid))) + '</span></li>';
-  function whyHTML(x) {
+  // each domain's question: on its own line under the domain's row wherever scores are listed, across the whole
+  // table so the columns keep their widths, and in the chart's hover box
+  const ask = d => W(DASK[d]);
+  const askRow = (d, span, id) => '<tr class="dqrow"><td colspan="' + span + '"' + (id ? ' id="' + id + '"' : '') + '>' + esc(ask(d)) + '</td></tr>';
+  function whyHTML(x, d) {
+    const look = '<p class="dlook"><b>What it looks at:</b> ' + esc(W(DLOOK[d])) + '.</p>';
     const f = x.f.map(f => '<li>' + esc(W(f.label)) + ': <b>' + fmt(+f.v) + '</b>' + (f.w > 1 ? ' (counts twice)' : '') + (f.note ? ' <span class="small">' + esc(f.note) + '</span>' : '') + '</li>').join('');
     const fx = x.fx.map(e => '<li>' + (e.d > 0 ? '+½' : '−½') + ': ' + esc(W(e.label)) + '</li>').join('');
     const caps = x.caps.map(c => '<li>Capped at ' + c.c + ': ' + esc(W(c.label)) + '</li>').join('');
-    return '<b>Factors</b><ul>' + f + '</ul>' + (fx ? '<b>Side effects</b> <span class="small">(at most one point either way)</span><ul>' + fx + '</ul>' : '') + (caps ? '<b>Breakers</b><ul>' + caps + '</ul>' : '') +
+    return look + '<b>Factors</b><ul>' + f + '</ul>' + (fx ? '<b>Side effects</b> <span class="small">(at most one point either way)</span><ul>' + fx + '</ul>' : '') + (caps ? '<b>Breakers</b><ul>' + caps + '</ul>' : '') +
       '<p class="small">Weighted mean ' + EN.half(x.fbar).toFixed(1) + (x.shift ? (x.shift > 0 ? ' + ' : ' − ') + Math.abs(x.shift).toFixed(1) : '') + (x.capped ? ', capped at ' + x.cap : '') + (x.shift || x.capped ? ' = ' + x.shown.toFixed(1) : '') + '</p>';
   }
   function domTable(p) {
@@ -2481,8 +2583,8 @@ dialog.wide{max-width:min(940px,96vw)}
       const x = p.D[d];
       const st = (x.met ? '<span class="g">✓ meets</span>' : '<span class="b">✕ below</span>') + (x.capped ? ' <span class="b">⚑ capped</span>' : '');
       const fopts = '<option value="">' + x.floorAuto + ' auto</option>' + [0, 1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (x.over && x.floor === n ? ' selected' : '') + '>' + n + ' set by you</option>').join('');
-      return '<tr><th scope="row"><button type="button" class="why" data-why="' + d + '" aria-expanded="' + (ui.why === d) + '">' + DNAME[d] + '</button></th><td class="n">' + x.shown.toFixed(1) + '</td><td class="n"><select class="fl' + (x.over ? ' over' : '') + '" aria-label="Floor for ' + DNAME[d] + '" data-floor="' + d + '" data-pile="' + esc(P.id) + '" id="fl-' + esc(P.id) + '-' + d + '">' + fopts + '</select></td><td class="st">' + st + '</td></tr>' +
-        (ui.why === d ? '<tr class="whyrow"><td colspan="4">' + whyHTML(x) + '</td></tr>' : '');
+      return '<tr class="dr"><th scope="row"><button type="button" class="why" data-why="' + d + '" aria-expanded="' + (ui.why === d) + '" aria-describedby="dq-' + d + '">' + DNAME[d] + '</button></th><td class="n">' + x.shown.toFixed(1) + '</td><td class="n"><select class="fl' + (x.over ? ' over' : '') + '" aria-label="Floor for ' + DNAME[d] + '" data-floor="' + d + '" data-pile="' + esc(P.id) + '" id="fl-' + esc(P.id) + '-' + d + '">' + fopts + '</select></td><td class="st">' + st + '</td></tr>' +
+        askRow(d, 4, 'dq-' + d) + (ui.why === d ? '<tr class="whyrow"><td colspan="4">' + whyHTML(x, d) + '</td></tr>' : '');
     }).join('') + '</tbody></table>';
   }
   function breakersHTML(p, ready) {
@@ -2540,7 +2642,7 @@ dialog.wide{max-width:min(940px,96vw)}
     const tip = $('#tip');
     svg.querySelectorAll('.hit').forEach(h => {
       const i = +h.dataset.i, d = DOMS[i];
-      const text = series.map(s => { const x = s.p.D[d]; return (series.length > 1 ? s.p.label + ': ' : '') + DNAME[d] + ' ' + x.shown.toFixed(1) + ' (' + x.band + '), floor ' + x.floor + (x.met ? ', met' : ', below') + (x.capped ? '. Capped at ' + x.cap + ': ' + x.caps.filter(c => c.c === x.cap)[0].label : ''); }).join('\n');
+      const text = DNAME[d] + ': ' + ask(d) + '\n' + series.map(s => { const x = s.p.D[d]; return (series.length > 1 ? s.p.label + ': ' : 'Score ') + x.shown.toFixed(1) + ' (' + x.band + '), floor ' + x.floor + (x.met ? ', met' : ', below') + (x.capped ? '. Capped at ' + x.cap + ': ' + x.caps.filter(c => c.c === x.cap)[0].label : ''); }).join('\n');
       const on = () => { tip.textContent = text; tip.style.whiteSpace = 'pre-line'; tip.hidden = false; const cxp = +h.getAttribute('cx'), cyp = +h.getAttribute('cy'); tip.style.left = Math.max(4, Math.min(W - 264, cxp + 14)) + 'px'; tip.style.top = Math.max(4, cyp - 12) + 'px'; };
       h.addEventListener('pointerenter', on); h.addEventListener('pointerleave', () => tip.hidden = true);
     });
@@ -2700,6 +2802,7 @@ dialog.wide{max-width:min(940px,96vw)}
   async function onDialogClick(e) {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.close) return closeDialog();
+    if (t.dataset.load) { closeDialog(); loadVector(t.dataset.load); return; }
     if (t.dataset.cer) return cerAct(t.dataset.cer, t);
     if (t.dataset.copy) { const ta = t.closest('.acts').previousElementSibling; return copyText(ta.value || ta.textContent, t); }
     if (t.dataset.save) { const ta = t.closest('.acts').previousElementSibling; return saveFile(t.dataset.save, ta.value, t); }
@@ -2749,6 +2852,18 @@ dialog.wide{max-width:min(940px,96vw)}
     }
     $('#vt').innerHTML = '<table class="vt"><thead><tr><th>Setup</th>' + DOMS.map(d => '<th class="n">' + DNAME[d].slice(0, 3) + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>';
     $('#vnotes').innerHTML = notes.map(n => '<li>' + esc(n) + '</li>').join('');
+  }
+
+  // ------------------------------------------------------------------ notes from the left bar
+  // Each note is a <template> in the page, opened in the dialog over the board, so the page itself never scrolls to
+  // reach it. Focus starts on its heading, so a long note opens at its top; Close or Escape returns to the board.
+  function showNote(k) {
+    const t = document.getElementById('note-' + k); if (!t) return;
+    $('#dlg').classList.toggle('wide', k === 'templates');
+    dialog(t.innerHTML);
+    if (k === 'domains') $('#doms').innerHTML = DOMS.map(d => '<div><dt>' + DNAME[d] + '</dt><dd><span class="dask">' + esc(ask(d)) + '</span><span class="dwhat">' + esc(W(DLOOK[d])) + '.</span></dd></div>').join('');
+    if (k === 'templates') renderVectors();
+    $('#dlgb h2').focus();
   }
 
 
@@ -3863,12 +3978,17 @@ dialog.wide{max-width:min(940px,96vw)}
       [['none', 'Not at all'], ['provider', "A provider's recovery service"]].map(([v, t]) => '<label class="opt" for="' + esc(name + '-' + v) + '"><input type="radio" id="' + esc(name + '-' + v) + '" name="' + esc(name) + '" value="' + v + '" ' + base + (a.K5 === v ? ' checked' : '') + '><span>' + esc(t) + '</span></label>').join('') +
       '</div><p class="small" style="margin:4px 0 0">Or draw its copies or smartcards on the board and link them to this key. A key split into shares: record the ceremony, and its shares appear with it.</p>' + rec + '</fieldset>';
   }
+  // a canary's SC2 is read from M1
+  const CANARY_NOTE = '<p class="small" style="margin:-4px 0 8px">On a canary, SC2 is read from this answer: it scores 5 when people or organizations other than the owner watch it and the owner does not, so the owner can deny knowing it.</p>';
+  // the wallet's questions in the spec's asking order (eng.pileQs), under their headings: CP1 with the spending rule,
+  // each module's own questions under its name, and the practice questions under their subjects
   function pileBody(p) {
-    const qs = eng.pileQs(p), mods = eng.pileMods(p);
-    let b = grp('Purpose') + ['P1', 'P2', 'N1'].map(q => qHTML('pile', p, q)).join('') + grp('Spending rule') + qHTML('pile', p, 'P3') + (qs.includes('P4') ? qHTML('pile', p, 'P4') : '') + (qs.includes('CP1') ? qHTML('pile', p, 'CP1') : '');
-    for (const m of mods) { const inner = qs.filter(q => Q[q].mod === m && q !== 'CP1').map(q => qHTML('pile', p, q)).join(''); if (inner) b += grp(MODS[m]) + inner; }
-    const pr = PRACTICE.map(q => qHTML('pile', p, q)).join('');
-    if (pr) b += grp('Practice') + pr;
+    const qs = eng.pileQs(p), lead = ['P1', 'P2', 'N1', 'P3', 'P4', 'CP1'], practice = PRACTICE.flatMap(([, ids]) => ids);
+    const part = ids => ids.filter(q => qs.includes(q)).map(q => qHTML('pile', p, q) + (q === 'M1' && p.a.P1 === 'canary' && show(q) ? CANARY_NOTE : '')).join('');
+    const inMod = m => qs.filter(q => Q[q].mod === m && !lead.includes(q) && !practice.includes(q));
+    let b = grp('Purpose') + part(['P1', 'P2', 'N1']) + grp('Spending rule') + part(['P3', 'P4', 'CP1']);
+    for (const m of new Set(qs.filter(q => Q[q].mod).map(q => Q[q].mod))) { const inner = part(inMod(m)); if (inner) b += grp(MODS[m]) + inner; }
+    for (const [t, ids] of PRACTICE) { const inner = part(ids); if (inner) b += grp(t) + inner; }
     return b;
   }
   function keyBody(k) {
@@ -4016,8 +4136,8 @@ dialog.wide{max-width:min(940px,96vw)}
   }
   function youBody() {
     const o = YOU();
-    let h = '<div class="ih"><span class="itype">The owner</span><button type="button" class="btn ghost" data-act="desel">Back to the grade</button></div>' + connHTML('you') + holdsHTML('owner') + linkToHTML('you') + '<p class="small">Asked once, counted in every wallet.</p>' + ['QC1', 'QG2', 'QG4', 'QG5'].map(q => qHTML('once', o, q)).join('');
-    const nd = ['N2', 'N3', 'N4', 'N5', 'N7'].map(q => qHTML('once', o, q)).join('');
+    let h = '<div class="ih"><span class="itype">The owner</span><button type="button" class="btn ghost" data-act="desel">Back to the grade</button></div>' + connHTML('you') + holdsHTML('owner') + linkToHTML('you') + '<p class="small">Asked once, counted in every wallet.</p>' + ORDER.once.filter(q => !Q[q].needs).map(q => qHTML('once', o, q)).join('');
+    const nd = ORDER.once.filter(q => Q[q].needs).map(q => qHTML('once', o, q)).join('');
     if (nd) h += grp('Needs: never scored, they set the floors') + nd;
     if (!ui.quick) {
       h += grp('Regular flows between wallets') + '<p class="small">Reported, not scored: a regular flow links wallets on-chain. On the board, drag from one wallet\'s dot to another.</p>' + inv.flows.map((f, i) => '<div class="row">' +
@@ -4099,7 +4219,7 @@ dialog.wide{max-width:min(940px,96vw)}
     let h = '<div class="ph"><h2>All wallets</h2><p class="rule">Each wallet keeps its own shape; nothing is averaged.</p></div>';
     if (!done.length) return h + '<div class="box pre"><p style="margin:0">No wallet is complete yet.</p></div>';
     return h + '<div class="scroll"><table><thead><tr><th>Domain</th>' + done.map(p => '<th class="n"><span class="dot" style="background:' + color(pileById(p.id)) + '"></span> ' + esc(p.label) + '</th>').join('') + '</tr></thead><tbody>' +
-      DOMS.map(d => '<tr><th scope="row">' + DNAME[d] + '</th>' + done.map(p => '<td class="n">' + p.D[d].shown.toFixed(1) + ' <span class="st">' + (p.D[d].met ? '<span class="g">✓</span>' : '<span class="b">✕</span>') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+      DOMS.map(d => '<tr class="dr"><th scope="row">' + DNAME[d] + '</th>' + done.map(p => '<td class="n">' + p.D[d].shown.toFixed(1) + ' <span class="st">' + (p.D[d].met ? '<span class="g">✓</span>' : '<span class="b">✕</span>') + '</span></td>').join('') + '</tr>' + askRow(d, done.length + 1)).join('') + '</tbody></table></div>';
   }
   function multiHTML() {
     const N = ui.N, ids = ui.msel.filter(id => N.has(id)), rm = ids.filter(id => id !== 'you');
@@ -4924,7 +5044,7 @@ dialog.wide{max-width:min(940px,96vw)}
     if (t.dataset.stack) { ui.view = 'stack'; ui.sel = null; ui.msel = []; ui.selL = null; render(); return; }
     if (t.dataset.why) { ui.why = ui.why === t.dataset.why ? null : t.dataset.why; renderPanel(); return; }
     if (t.dataset.jump) { const [k, id, q] = t.dataset.jump.split('|'); jump(k, id, q); return; }
-    if (t.dataset.load) { loadVector(t.dataset.load); window.scrollTo({ top: 0 }); return; }
+    if (t.dataset.note) { showNote(t.dataset.note); return; }
     if (t.dataset.add) { addAt(t.dataset.add, null); return; }
     if (!act) return;
     if (act === 'desel') { ui.sel = null; ui.msel = []; ui.selL = null; render(); return; }
@@ -5008,7 +5128,6 @@ dialog.wide{max-width:min(940px,96vw)}
     app.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.k === 'area') return; onInput(e); });
     app.addEventListener('click', onClick);
     $('#chooser').addEventListener('click', onClick);
-    $('.foot').addEventListener('click', onClick);
     const tb = $('#theme'), root = document.documentElement;
     const showTheme = () => { tb.textContent = root.dataset.theme === 'light' ? 'Dark theme' : 'Light theme'; };
     try { const th = localStorage.getItem('serecolipringo-theme'); if (th && !root.dataset.theme) root.dataset.theme = th; } catch { /* storage off */ }
@@ -5026,7 +5145,6 @@ dialog.wide{max-width:min(940px,96vw)}
     $('#dlg').addEventListener('change', onCerInput);
     $('#dlg').addEventListener('input', onCerInput);
     $('#dlg').addEventListener('close', () => { $('#dlg').classList.remove('wide'); cer = null; });
-    $('#vectors').addEventListener('toggle', e => { if (e.target.open) renderVectors(); });
     document.addEventListener('keydown', e => {
       if (!termsAccepted) return;
       const tag = ((document.activeElement || {}).tagName || ''), typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag);
