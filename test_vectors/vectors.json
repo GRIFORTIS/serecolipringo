@@ -1,6 +1,6 @@
 {
   "format": "serecolipringo-test-vectors",
-  "spec": "SPEC.md, Serecolipringo v0.1.1",
+  "spec": "SPEC.md, Serecolipringo v0.1.2",
   "about": [
     "The eight fictional test setups of SPEC.md (Test setups). Every label, place and person is invented, and no setup holds a secret.",
     "inv is the full inventory, exactly as serecolipringo.html embeds and evaluates it.",
@@ -215,7 +215,7 @@
         "piles": [
           {"id":"p1","label":"Vault","a":{"QC2":"written","QL1":"gt1y","QR1":"1y","QP1":"mixedapart","QP2":"never","QP3":"own","QP4":"yes","QI1":"where","QI2":"pro","QI3":"2y","QI4":"legal","QG1":"written","QG3":"complete","N1":"life","M1":["owner"],"P1":"savings","P2":"gt50","P3":"multi","k":2,"P4":["k1","k2"],"MS1":"standard","MS2":"two","MS3":"visible","MS4":"owner"}},
           {"id":"p2","label":"Reserve","a":{"QC2":"none","QL1":"3m","QR1":"1y","QP1":"mixedapart","QP2":"never","QP3":"own","QP4":"yes","QI1":"where","QI2":"pro","QI3":"2y","QI4":"legal","QG1":"verbal","QG3":"complete","N1":"setback","M1":["owner"],"P1":"surrender","P2":"1to10","P3":"single","P4":["k1"],"SC1":"maybe"}},
-          {"id":"p3","label":"Canary","a":{"QC2":"none","QL1":"never","QR1":"1y","QP1":"mixedapart","QP2":"never","QP3":"own","QP4":"no","QI1":"where","QI2":"pro","QI3":"2y","QI4":"legal","QG1":"written","QG3":"complete","N1":"annoy","M1":["h11"],"P1":"canary","P2":"lt1","P3":"single","P4":["k2"],"SC2":"delegate","SC3":"rotate"}}
+          {"id":"p3","label":"Canary","a":{"QC2":"none","QL1":"never","QR1":"1y","QP1":"mixedapart","QP2":"never","QP3":"own","QP4":"no","QI1":"where","QI2":"pro","QI3":"2y","QI4":"legal","QG1":"written","QG3":"complete","N1":"annoy","M1":["h11"],"P1":"canary","P2":"lt1","P3":"single","P4":["k2"],"SC3":"rotate"}}
         ],
         "keys": [
           {"id":"k1","label":"Key A","a":{"K1":"physdoc","K2":["airgap"],"K3":"signer","dev":{"by":"owner","at":"l1"},"K4":"no","K5":"shares","SG1":"checked","SG2":"yes","SG3":"yes","SG4":"bt","SG5":"weekly","SG6":["owner"],"SG7":["none"]}},

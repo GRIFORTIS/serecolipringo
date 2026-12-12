@@ -44,6 +44,25 @@ describe('single file', () => {
     assert.deepEqual(html.match(/\bsrc\s*=\s*["'](?!data:)/gi) || [], []);
   });
 
+  it('names its repository in plain text, in the terms and the license line, and links nowhere', () => {
+    const repo = 'github.com/GRIFORTIS/serecolipringo';
+    const terms = html.match(/<dialog id="terms"[\s\S]*?<\/dialog>/), legal = html.match(/<p class="legal" id="legal">[\s\S]*?<\/p>/);
+    assert.ok(terms && terms[0].includes(repo), 'the terms name the repository');
+    assert.ok(legal && legal[0].includes(repo), 'the license line names the repository');
+    assert.deepEqual(html.match(/<a\b/gi) || [], []);
+  });
+
+  it('carries its MIT license word for word, and says so in the left bar, under its notes', () => {
+    const license = readFileSync(new URL('../LICENSE', import.meta.url), 'utf8').trim();
+    const head = html.match(/^<!DOCTYPE html>\s*<html lang="en">\s*<!--([\s\S]*?)-->/);
+    assert.ok(head, 'a comment opens the page, before <head>');
+    assert.ok(head[1].includes(license), 'the opening comment holds LICENSE as it stands');
+    assert.match(html, /<p class="legal" id="legal">© \d{4} GRIFORTIS\. Released under the MIT License\./);
+    const notes = html.match(/<div class="lbar">[\s\S]*?<div class="notes"[^>]*>([\s\S]*?)<\/div>/);
+    assert.ok(notes, 'the left bar holds the notes');
+    assert.match(notes[1], /data-note="offline">Running it offline<\/button>\s*<p class="legal" id="legal">/, 'the license line comes last, under the notes');
+  });
+
   it('has no tag that could load or send something', () => {
     assert.deepEqual(html.match(/<(link|iframe|frame|object|embed|base|form|img|audio|video|source|track)\b/gi) || [], []);
   });

@@ -3,7 +3,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { SPEC, ENGINE, VECTORS, DOMS, evaluate, plain } from './helpers/page.mjs';
-import { questionRows, answersOf, effectsOf, BASE_FLOORS } from './helpers/spec.mjs';
+import { questionRows, answersOf, effectsOf, BASE_FLOORS, tableAfter } from './helpers/spec.mjs';
 
 const Q = SPEC.Q;
 const opts = (id) => plain(Q[id].o || []);
@@ -17,6 +17,16 @@ const scored = (id) => opts(id).some(o => o.s != null);
 describe('catalogue: domains and answers', () => {
   it('has the seven domains, in the spec\'s order', () => {
     assert.deepEqual(DOMS.map(d => SPEC.DNAME[d]), ['Security', 'Resilience', 'Coercion', 'Liquidity', 'Privacy', 'Inheritance', 'Governance']);
+  });
+
+  it('gives each domain the question it asks and what it looks at, word for word as SPEC.md\'s table "The seven domains"', () => {
+    const table = tableAfter('**The seven domains.**');
+    assert.deepEqual(table.head, ['Domain', 'The question it asks', 'What it looks at']);
+    assert.deepEqual(DOMS.map(d => [SPEC.DNAME[d], SPEC.DASK[d], SPEC.DLOOK[d]]), table.body);
+    for (const d of DOMS) {
+      assert.match(SPEC.DASK[d], /^[A-Z][^?]*\?$/, `${d}: one question`);
+      assert.doesNotMatch(SPEC.DLOOK[d], /\.$/, `${d}: the page adds the closing full stop`);
+    }
   });
 
   it('puts "I don\'t know" first wherever it is offered', () => {
@@ -94,15 +104,37 @@ describe('catalogue: question order', () => {
     assert.deepEqual(o.slice(at + 1, at + 1 + ids.length), ids, `${ids.join(', ')} right after ${opener}`);
   };
 
+  // SPEC.md's table "Asking order" names each element; the page keys its order by entity
+  const ELEMENT = { Pile: 'pile', Key: 'key', 'Sharing ceremony': 'split', 'Backup piece': 'piece', Holder: 'holder', Place: 'place', 'Owner, asked once': 'once' };
+
+  it('asks each element\'s questions in the order of SPEC.md\'s table "Asking order"', () => {
+    const table = tableAfter('## Asking order');
+    assert.deepEqual(table.head, ['Element', 'Order']);
+    assert.deepEqual(table.body.map(([element]) => element), Object.keys(ELEMENT));
+    assert.deepEqual(plain(SPEC.ORDER), Object.fromEntries(table.body.map(([element, ids]) => [ELEMENT[element], ids.split(', ')])));
+  });
+
+  it('asks every question once, except SC2, which is read from M1', () => {
+    for (const [ent, ids] of Object.entries(SPEC.ORDER)) {
+      assert.equal(new Set(ids).size, ids.length, `${ent} asks a question twice`);
+      assert.deepEqual([...ids].sort(), Object.keys(Q).filter(id => Q[id].ent === ent && !Q[id].read).sort(), ent);
+    }
+    assert.deepEqual(Object.keys(Q).filter(id => Q[id].read), ['SC2']);
+    assert.equal(Q.SC2.read, 'M1');
+  });
+
   it('puts each follow-up right after the question that opens it', () => {
     after('pile', 'P2', ['N1']);
+    after('pile', 'CP1', ['CP2']);
     after('pile', 'QP1', ['QG3']);
     after('pile', 'QP3', ['M1']);
+    after('pile', 'M1', ['SC3']);
     after('key', 'K3', ['SG1', 'SG2', 'SG3', 'SG4', 'SG5', 'SG6', 'SG7']);
     after('key', 'K4', ['PP1', 'PP2', 'PP3']);
     after('piece', 'B1', ['B8']);
     after('piece', 'B4', ['B7']);
     after('split', 'TH3', ['TH7']);
+    after('holder', 'H5', ['PH2', 'PH3', 'PH4']);
   });
 
   it('asks a ceremony\'s threshold first, worded as in the ceremony pop-up', () => {

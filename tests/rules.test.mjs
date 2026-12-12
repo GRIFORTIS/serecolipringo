@@ -232,6 +232,43 @@ describe('thefts that would be noticed (C14)', () => {
   });
 });
 
+// ---------------------------------------------------------------- M1, SC2
+describe('a canary\'s watchers (M1), and SC2 read from them', () => {
+  // a savings wallet and a canary on one key, kept by the owner at one place; a friend can watch the canary
+  const setup = (canary) => inventory({
+    piles: [pile('p1', 'Savings', { P3: 'single', P4: ['k1'] }),
+      pile('p2', 'Canary', { P1: 'canary', P2: 'lt1', P3: 'single', P4: ['k1'], SC3: 'rotate', ...canary })],
+    keys: [signerKey('k1', 'Key A', 'l1')],
+    pieces: [piece('b1', { B1: 'full', ref: 'k1', B3: 'l1', B4: 'metal' })],
+    holders: [holder('h1', 'Friend 1')],
+    places: [place('l1', 'Place A')]
+  });
+  const sc2 = (canary) => run(setup(canary), 'p2').D.S.f.find(f => f.id === 'SC2');
+
+  it('scores 5 when others watch it and the owner does not, 3 when the owner watches or an alert service alone, 0 when no one does', () => {
+    const cases = [[['h1'], 5], [['alert', 'h1'], 5], [['owner'], 3], [['owner', 'h1'], 3], [['alert'], 3], [['none'], 0]];
+    for (const [M1, want] of cases) assert.equal(sc2({ M1 }).v, want, JSON.stringify(M1));
+  });
+
+  it('counts SC2 as not answered until M1 is', () => {
+    const f = sc2({ M1: undefined });
+    assert.equal(f.v, 0);
+    assert.equal(f.missing, true);
+  });
+
+  it('ignores an SC2 answer left on a board saved before SC2 was read from M1', () => {
+    assert.equal(sc2({ M1: ['owner'], SC2: 'delegate' }).v, 3);
+  });
+
+  it('a wallet that shares a key with a watched canary counts as watched, with the canary\'s response', () => {
+    assert.equal(run(setup({ M1: ['h1'] })).M.C14.score, 5);
+  });
+
+  it('control: when no one watches the canary, the wallet is not watched', () => {
+    assert.equal(run(setup({ M1: ['none'] })).M.C14.score, 1);
+  });
+});
+
 // ---------------------------------------------------------------- TH module
 describe('sharing ceremonies (TH module)', () => {
   // T5 has one sharing ceremony, for key k1; its answers are on the ceremony

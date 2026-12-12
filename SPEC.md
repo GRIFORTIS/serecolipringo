@@ -6,7 +6,7 @@
 >
 > Serecolipringo is a draft. Its questions, scores and floors have not been independently reviewed. It scores the shape of a self-custody setup and is not financial, legal or tax advice. **Never enter a secret: use fictional labels only.** See the organization [SECURITY](https://github.com/GRIFORTIS/.github/blob/main/SECURITY.md) policy.
 
-This document defines Serecolipringo v0.1.1. Serecolipringo turns plain facts about a self-custody setup into seven domain scores per pile, each judged against a floor set by the owner's needs, without ever asking for a secret. The same spine of questions serves a single key with one paper backup and a multi-party estate. Extra modules appear only when a setup has the features they cover.
+This document defines Serecolipringo v0.1.2. Serecolipringo turns plain facts about a self-custody setup into seven domain scores per pile, each judged against a floor set by the owner's needs, without ever asking for a secret. The same spine of questions serves a single key with one paper backup and a multi-party estate. Extra modules appear only when a setup has the features they cover.
 
 ## Scope
 
@@ -86,11 +86,23 @@ Two artifacts recur throughout:
 - **Wallet descriptor:** the public information, besides the keys, that finds and spends a multisig or conditional wallet, usually an output descriptor or a wallet policy.
 - **Share Manifest:** the separate record from a sharing ceremony that each share can be checked against without rebuilding the key. DuraShare's Manifest is one. Schemes that only carry an identifier and a checksum inside each share, such as SLIP-39, SSKR and codex32, have none unless the owner makes one.
 
+**The seven domains.** Each domain asks one question of a pile. Its score, from 0 to 5, is read against the floor the pile's job sets. The domains compete: a setup that maximizes one usually pays for it in another. [Scoring rules](#scoring-rules) lists every factor behind each score. The tool shows these questions and descriptions word for word.
+
+| Domain | The question it asks | What it looks at |
+| --- | --- | --- |
+| Security | Can someone steal it? | How many independent people or places it takes to spend without the owner, how each key was made and kept, who sees a key when it is rebuilt, and whether a theft would be noticed and answered |
+| Resilience | Can it be lost? | How many independent events it survives, such as a fire, a failed device, a holder gone or a forgotten passphrase; what the backups are made of and whether they were checked; whether recovery was rehearsed; and whether it depends on one vendor |
+| Coercion | Can someone force the owner to hand it over? | How fast the owner alone could move it under threat, and what stands in the way: other people who must act, the checks and waiting periods they apply, and a duress procedure |
+| Liquidity | Can the owner spend it when needed? | How long a routine spend takes and how many things it needs, how long it takes if the usual signer fails, and when the full routine was last used |
+| Privacy | Who can find out about it? | Who can see its balance and history, who could know the owner holds bitcoin, where the coins came from, address reuse, coin control, and what a spend shows on-chain |
+| Inheritance | Can successors reach it without the owner? | Whether successors can recover it without the owner and how long that takes, whether one of them knows it exists, the form of the succession procedure, whether it was rehearsed, and whether someone can act if the owner is alive but unable to |
+| Governance | Will it still hold as people, places and laws change? | Written rules for changing the setup, a person named to run a succession, records of how the coins were acquired, regular reviews, wills that mention it, agreements with holders and how they are replaced, and how many jurisdictions could reach it |
+
 **The setup board.** The tool draws the inventory as a board of cards and frames, and links and frames are answers: a backup linked to a key backs it up, a card inside a place frame is kept there, a person inside a place frame can get in (L5), and a place inside an area or site frame takes that area or site label. Moving a card changes the answer, and changing the answer moves the card. A few answers are read from the board instead of asked, and their rows below say so. A second signer linked to a key that already lives on one counts as a full copy on a device (B4 "only a device or an app").
 
 ## The spine
 
-The spine is asked of every setup: a few questions per pile, key, backup piece, holder and place. A single key with one paper copy at home answers about 20 of them, sees no holder questions and opens no modules. Answers run from "I don't know" first up to the best one, and scored answers carry their score in brackets. Unscored answers build the inventory the engine computes from. The tool asks each follow-up right after the question that opens it, such as N1 after P2 and the signer questions after K3.
+The spine is asked of every setup: a few questions per pile, key, backup piece, holder and place. A single key with one paper copy at home answers about 20 of them, sees no holder questions and opens no modules. Answers run from "I don't know" first up to the best one, and scored answers carry their score in brackets. Unscored answers build the inventory the engine computes from. The tables list questions by ID; [Asking order](#asking-order) gives the order the tool asks them in.
 
 **Piles** (once per pile)
 
@@ -155,7 +167,7 @@ A smartcard that stores secrets is one item: its keeper, place and PIN knowers (
 | ID | Question | Answers | Feeds |
 | --- | --- | --- | --- |
 | F1 | Do funds move regularly between piles? | For each flow: from, to, how often | Reported, not scored: the flow links the two piles on-chain |
-| M1 | Who watches each pile for unexpected movement, and with what? | Pick all: the owner · any person or organization from the list · an automated alert service · no one. Every watcher can see the pile | Detection, Privacy |
+| M1 | Who watches each pile for unexpected movement, and with what? | Pick all: the owner · any person or organization from the list · an automated alert service · no one. Every watcher can see the pile | Detection, Privacy; on a canary, SC2 |
 
 ## Modules
 
@@ -262,7 +274,7 @@ A restored old copy of a node's database can forfeit its channels, so snapshots 
 | ID | Question | Answers | Feeds |
 | --- | --- | --- | --- |
 | SC1 | Surrender: would it look like everything to someone who knows the owner holds bitcoin? | No (0) · maybe (3) · yes (5) | Coercion |
-| SC2 | Canary: who watches it, and does watching reveal it? | No one (0) · the owner, with a watch-only wallet (3) · a delegate, so the owner can deny knowing it (5) | Security (detection) |
+| SC2 | Canary: can the owner deny knowing it? Read from M1, never asked | No one watches it (0) · the owner is among its watchers, or an alert service is the only one (3) · people or organizations other than the owner watch it, and the owner does not (5) | Security (detection) |
 | SC3 | Canary: what happens when it moves? | Nothing defined (0) · investigate (2) · rotate the affected key with the remaining quorum, by a written procedure (5) | Security (response) |
 
 What surrendering a pile hands over is computed, not asked (C7).
@@ -365,6 +377,20 @@ QI2 scores three different forms equally: a plain guide, secret-shared instructi
 Floors stay between 0 and 4; no floor is ever 5, because no setup maximizes everything. The one exception is a spending pile's Liquidity, which can reach 5. The owner can override any floor, and the report marks every override.
 
 **Complexity budget.** Once the block catalogue exists, N6 sets it at 8, 12 or 16 points; until then N6 is not asked and no budget applies. Every change the block menu proposes costs points, so a plan the owner can't keep up fails Liquidity and Inheritance in practice.
+
+## Asking order
+
+The tool asks each element's questions by subject, in this order, and skips any that don't apply. Each follow-up comes right after the question that opens it, such as N1 after P2 and the signer questions after K3. A pile's practice questions run from the coins and their use, through theft, coercion and loss, to succession and changes to the setup. SC2 is read from M1, so it is never asked.
+
+| Element | Order |
+| --- | --- |
+| Pile | P1, P2, N1, P3, P4, CP1, CP2, MS1, MS2, MS3, MS4, LN1, LN2, LN5, LN3, LN4, LN6, CU1, CU2, CU3, CU4, SC1, QP1, QG3, QP4, QL1, QP2, QP3, M1, SC3, QC2, QR1, QI1, QI2, QI3, QI4, QG1 |
+| Key | K1, K2, K3, SG1, SG2, SG3, SG4, SG5, SG6, SG7, K4, PP1, PP2, PP3, K5 |
+| Sharing ceremony | SP1, TH1, TH4, TH2, TH5, TH3, TH7, TH6 |
+| Backup piece | B1, B8, B2, B3, B4, B7, B5, B6 |
+| Holder | H1, H2, H7, H3, H4, H6, H5, PH2, PH3, PH4, PH5, PH1 |
+| Place | L1, L2, L5, L3, L4 |
+| Owner, asked once | QC1, QG2, QG5, QG4, N2, N3, N4, N5, N7 |
 
 ## Scoring rules
 
@@ -495,4 +521,4 @@ T6 is an inheritance-first design: its surrender pile is expected to score Low o
 
 ## Conformance
 
-Canonical vectors are in [test_vectors/vectors.json](test_vectors/vectors.json). Implementations claiming Serecolipringo v0.1.1 compatibility must reproduce every setup's results there: per pile and domain, the score, the shown score, the floor, the band and every factor.
+Canonical vectors are in [test_vectors/vectors.json](test_vectors/vectors.json). Implementations claiming Serecolipringo v0.1.2 compatibility must reproduce every setup's results there: per pile and domain, the score, the shown score, the floor, the band and every factor.

@@ -6,7 +6,7 @@ This is a non-normative record of the workshop where the Serecolipringo question
 
 - On 13 October 2026, during the TABConf 8 Builder Days in Atlanta, a 75-minute workshop in the Hacker room set out to build an open questionnaire that scores one pile of funds across the seven domains. The session was [TABConf 8 workshop #78](https://github.com/TABConf/8.tabconf.com/issues/78).
 - Participants worked in this repository's public issues: one anchor issue per domain, and one issue per proposed question, filed through a form for each domain.
-- Six participants filed seven draft questions in the room, covering every domain but Privacy, and left critique comments on two of them. The facilitator filed one more draft on 31 October. No draft reached `status: accepted`.
+- 18 people, in 6 groups each filing under one GitHub account, drafted seven questions in the room, covering every domain but Privacy, and left critique comments on two of them. The facilitator filed one more draft on 31 October. No draft reached `status: accepted`.
 - Serecolipringo v0.1.0, defined in [SPEC.md](../SPEC.md), was written after the workshop. It keeps the workshop's seven domains and its rules for a question, and every topic the drafts raised is covered by a question or a computed measure in it.
 
 ## How it ran

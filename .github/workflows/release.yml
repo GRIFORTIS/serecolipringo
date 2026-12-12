@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Draft or published release tag to verify (e.g., v0.1.1)'
+        description: 'Draft or published release tag to verify (e.g., v0.1.2)'
         required: true
         type: string
 

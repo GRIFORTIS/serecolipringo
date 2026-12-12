@@ -4,6 +4,7 @@
 import { test as base, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { tableAfter } from '../helpers/spec.mjs';
 
 export { expect };
 
@@ -11,6 +12,16 @@ export const PAGE_URL = pathToFileURL(fileURLToPath(new URL('../../serecolipring
 export const vectors = JSON.parse(readFileSync(new URL('../../test_vectors/vectors.json', import.meta.url), 'utf8'));
 export const DOMS = Object.keys(vectors.domains);
 export const setup = id => vectors.setups.find(s => s.id === id);
+
+// SPEC.md's table "The seven domains", by domain letter: { S: { name, ask, look }, … }
+export const DOMAINS = Object.fromEntries(tableAfter('**The seven domains.**').body.map(([name, ask, look]) => {
+  const d = DOMS.find(x => vectors.domains[x] === name);
+  if (!d) throw new Error(`SPEC.md's domains table names "${name}", which test_vectors/vectors.json does not`);
+  return [d, { name, ask, look }];
+}));
+
+// SPEC.md's table "Asking order": each element's questions, in the order the page asks them
+export const ASKING = tableAfter('## Asking order').body.map(([, ids]) => ids.split(', '));
 
 // the page's own file, and the in-memory files it hands to the browser's download
 const own = url => url.split('#')[0] === PAGE_URL || url.startsWith('blob:');

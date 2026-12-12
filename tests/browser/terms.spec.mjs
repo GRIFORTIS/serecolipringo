@@ -8,6 +8,8 @@ test.describe('terms of use', () => {
     await expect(terms).toBeVisible();
     await expect(terms).toContainText('Unaudited software');
     await expect(terms).toContainText('Terms of Use & Liability Disclaimer');
+    await expect(terms).toContainText('github.com/GRIFORTIS/serecolipringo');
+    await expect(terms).toContainText('For your real setup, go offline.');
     await expect(go).toBeDisabled();
 
     // Escape does not close them, and board shortcuts do nothing behind them

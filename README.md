@@ -117,7 +117,7 @@ gpg --fingerprint security@grifortis.com
 
 ```bash
 # Replace VERSION with the release to verify
-VERSION="v0.1.1"
+VERSION="v0.1.2"
 curl -fsSL -O "https://github.com/GRIFORTIS/serecolipringo/releases/download/${VERSION}/serecolipringo.html"
 curl -fsSL -O "https://github.com/GRIFORTIS/serecolipringo/releases/download/${VERSION}/serecolipringo.html.asc"
 curl -fsSL -O "https://github.com/GRIFORTIS/serecolipringo/releases/download/${VERSION}/CHECKSUMS.txt"
@@ -160,7 +160,7 @@ Maintainers: see [`RELEASE.md`](./RELEASE.md) for the signed-tag release process
 
 ## Conformance Validation
 
-The eight fictional test setups in [test_vectors/vectors.json](test_vectors/vectors.json) are the canonical vectors. Implementations claiming Serecolipringo v0.1.1 compatibility must reproduce every setup's results: per pile and domain, the score, the shown score, the floor, the band and every factor. The tests also check that the page's answer scores, breakers, side effects and base floors match the tables in [SPEC.md](SPEC.md).
+The eight fictional test setups in [test_vectors/vectors.json](test_vectors/vectors.json) are the canonical vectors. Implementations claiming Serecolipringo v0.1.2 compatibility must reproduce every setup's results: per pile and domain, the score, the shown score, the floor, the band and every factor. The tests also check that the page's answer scores, breakers, side effects and base floors match the tables in [SPEC.md](SPEC.md).
 
 Tests run automatically in CI on every push/PR.
 
@@ -168,7 +168,11 @@ Tests run automatically in CI on every push/PR.
 
 ### Public record
 
-- 2026-10-13 - [Workshop Serecolipringo at TABConf 8](https://github.com/TABConf/8.tabconf.com/issues/78) - six participants drafted seven questions for the questionnaire as public GitHub issues, one table per domain. Read how it ran and where each draft went in [`docs/workshop`](docs/workshop.md).
+Dated public discussion of the framework. This is not an endorsement.
+
+- 2026-10-13 - [Workshop Serecolipringo at TABConf 8](https://github.com/TABConf/8.tabconf.com/issues/78) - 18 people, in 6 groups each filing under one GitHub account, drafted seven questions for the questionnaire as public GitHub issues, one table per domain. Read how it ran and where each draft went in [`docs/workshop`](docs/workshop.md).
+- 2026-12-03 - [Bitcoin Discord - Call da Aristocracia nº 141](https://x.com/narcelio/status/2128627296915403253) - Serecolipringo was introduced at this weekly live discussion hosted by Narcélio, with a first look at the tool, then still being built.
+- 2026-12-10 - [Bitcoin Discord - Call da Aristocracia nº 142](https://x.com/narcelio/status/2131162481238143243) - the v0.1.0 tool was shown in public for the first time at this weekly live discussion hosted by Narcélio, and the call discussed setups and their trade-offs.
 
 ## Contributing
 
