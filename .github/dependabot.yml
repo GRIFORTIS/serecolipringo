@@ -10,6 +10,7 @@ updates:
       prefix: "deps"
 
   # Keep third-party GitHub Actions current while preserving SHA pins.
+  # init and analyze are one CodeQL release. A pull request that moves only one of them fails.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -17,3 +18,7 @@ updates:
     open-pull-requests-limit: 1
     commit-message:
       prefix: "ci"
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
